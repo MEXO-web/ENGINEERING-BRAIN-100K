@@ -10,6 +10,7 @@ import urllib.robotparser
 from pathlib import Path
 
 USER_AGENT = "EngineeringBrainBot/0.1 (local engineering test; respects robots.txt)"
+MAX_BYTES = 20_000_000  # سقف واضح لا يقطع المصادر التقنية الطويلة
 
 
 class HttpFetcher:
@@ -80,7 +81,9 @@ class HttpFetcher:
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                body = response.read(1_500_000).decode("utf-8", "replace")
+                # سقف القراءة كان 1,500,000 بايت، فكان يقطع الصفحات الأكبر بصمت.
+                # صفحة lang_select عند SQLite نحو 2.5MB، وضاع منها بند LIMIT بالكامل.
+                body = response.read(MAX_BYTES).decode("utf-8", "replace")
                 status = response.status
             self._cache_path(url).write_text(body, encoding="utf-8")
             result = {"url": url, "host": host, "status": status, "text": body,

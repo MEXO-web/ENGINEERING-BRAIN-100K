@@ -1,0 +1,8 @@
+{
+ "snapshot": "data/knowledge/knowledge.v0-snapshot.db",
+ "sha256": "cf81fa21e85ea7846b37233bae7609c854539c3d9d39e89f095470228433f92e",
+ "bytes": 3194880,
+ "chunks_total": 1060,
+ "sqlite_source_id": "SRC-a1ebb4cb1d11",
+ "sqlite_chunks": 61
+}

@@ -1,0 +1,92 @@
+{
+ "repair": "إصلاح مصدر SQLite بعد اكتشاف أن الصفحة نُقلت ناقصة",
+ "snapshot": {
+  "snapshot": "data/knowledge/knowledge.v0-snapshot.db",
+  "sha256": "cf81fa21e85ea7846b37233bae7609c854539c3d9d39e89f095470228433f92e",
+  "bytes": 3194880,
+  "chunks_total": 1060,
+  "sqlite_source_id": "SRC-a1ebb4cb1d11",
+  "sqlite_chunks": 61
+ },
+ "cause": "سقف قراءة ثابت في fetcher.py: response.read(1_500_000) كان يقطع الصفحة بصمت عند 1.5MB",
+ "page": {
+  "raw_bytes": 2035674,
+  "extracted_chars": 54446
+ },
+ "chunks": {
+  "before_total": 1060,
+  "after_total": 1093,
+  "sqlite_before": 61,
+  "sqlite_after": 94
+ },
+ "code_change": {
+  "file": "brain/knowledge_engine/fetcher.py",
+  "from": "read(1_500_000)",
+  "to": "read(MAX_BYTES) with MAX_BYTES = 20_000_000"
+ },
+ "verification": {
+  "D01": {
+   "present": true,
+   "chunk": "SRC-a1ebb4cb1d11-C079",
+   "text": "5. The LIMIT clause The LIMIT clause is used to place an upper bound on the number of rows returned by the entire SELECT statement."
+  },
+  "E01": {
+   "present": true,
+   "chunk": "SRC-a1ebb4cb1d11-C080",
+   "text": "the SELECT returns the first N rows of its result set only"
+  },
+  "A05": {
+   "present": true,
+   "note": "نفس نص D01؛ السؤال عربي والجواب إنجليزي"
+  },
+  "E03": {
+   "present": false,
+   "note": "لا توجد جملة تقول إن SELECT يقبل أكثر من عمود نتيجة؛ الجواب في مخطط الصياغة لا في نص. المرساة غير محددة."
+  }
+ },
+ "reproduction": {
+  "what": "تشغيل تقييم واحد على نصف التطوير بعد الإصلاح، بنفس إعدادات V0",
+  "file": "eval_runs/stage8_after_sqlite_repair.json",
+  "v0_success": 0.7561,
+  "after_success": 0.8293,
+  "per_question_changed": [
+   {
+    "id": "D01",
+    "before": false,
+    "after": true
+   },
+   {
+    "id": "E01",
+    "before": false,
+    "after": true
+   },
+   {
+    "id": "E03",
+    "before": false,
+    "after": true
+   },
+   {
+    "id": "X01",
+    "before": false,
+    "after": true
+   }
+  ],
+  "traps": {
+   "before": "5/6",
+   "after": "6/6"
+  },
+  "refusals": {
+   "before": "2/7",
+   "after": "2/7"
+  },
+  "en": {
+   "before": 0.7647,
+   "after": 0.8529
+  },
+  "ar": {
+   "before": 0.7143,
+   "after": 0.7143
+  },
+  "conclusion": "أرقام V0 المحفوظة لا تُعاد إنتاجها على المخزن الجديد. الفرق سببه البيانات لا المحرك: الأسئلة الأربعة لم يكن لها جواب في المخزن قبل الإصلاح. لا يُعد هذا تحسيناً للمحرك ولا يُحتسب كذلك."
+ }
+}
