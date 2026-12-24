@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.sandbox-home/
+.sandbox-tmp/
+.versions/
