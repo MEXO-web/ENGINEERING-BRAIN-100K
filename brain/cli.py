@@ -101,10 +101,65 @@ def cmd_run(args) -> int:
         print("-- حزمة التسليم:")
         for item in record["handoff"]["files"]:
             print(f"   {item['path']}  {item['bytes']} بايت  sha256={item['sha256'][:12]}")
-        print(f"   الاختبار: {record['handoff']['tests'].get('verdict')} | "
-              f"stdout={record['handoff']['tests'].get('stdout')!r} | "
-              f"exit={record['handoff']['tests'].get('exit_code')}")
+        tests = record["handoff"]["tests"]
+        if tests.get("stdout") is not None:
+            print(f"   الاختبار: {tests.get('verdict')} | stdout={tests.get('stdout')!r} | "
+                  f"exit={tests.get('exit_code')}")
+        elif tests.get("checks"):
+            passed = sum(1 for check in tests["checks"] if check["ok"])
+            print(f"   التحقق: {tests.get('verdict')} | {passed}/{len(tests['checks'])} فحصاً ناجحاً")
+            for check in tests["checks"]:
+                print(f"     - {check['name']}: {'نجح' if check['ok'] else 'فشل'} ({check.get('detail','')})")
+        else:
+            print(f"   التحقق: {tests.get('verdict')}")
         print(f"   ملف المهمة: {record['task_file']}")
+    return 0
+
+
+def cmd_contract(args) -> int:
+    from .runtime import DepartmentRuntime
+
+    runtime = DepartmentRuntime()
+    _print(runtime.contract(args.department))
+    return 0
+
+
+def cmd_memory(args) -> int:
+    from .runtime.memory import open_memory
+    from .runtime import DepartmentRuntime
+
+    runtime = DepartmentRuntime()
+    memory = open_memory(runtime.projects_dir / args.project, args.department, args.department)
+    records = memory.records()
+    if args.json:
+        _print(records)
+        return 0
+    print(f"ذاكرة {args.department}: {len(records)} سجل")
+    for record in records[-10:]:
+        print(f"  {record['ts']}  {record['kind']:<12} {record['text'][:90]}")
+    return 0
+
+
+def cmd_sources(args) -> int:
+    from .runtime.sources import SourceRegistry, network_available
+
+    registry = SourceRegistry()
+    print(f"الشبكة متاحة الآن: {network_available()}")
+    for entry in registry.entries:
+        print(f"{entry['id']}  {entry['title']}  {entry['url']}")
+    return 0
+
+
+def cmd_consult(args) -> int:
+    from .runtime import DepartmentRuntime
+
+    runtime = DepartmentRuntime()
+    try:
+        answer = runtime.consult(args.source, args.target, args.question)
+    except Exception as exc:
+        print(f"مرفوض: {exc}")
+        return 1
+    _print(answer)
     return 0
 
 
@@ -191,7 +246,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("request")
     p_run.add_argument("--project", default="default")
     p_run.add_argument("--inject", default="none",
-                       choices=["none", "wrong_sum", "always_wrong"],
+                       choices=["none", "wrong_sum", "always_wrong", "fake_source", "no_sources_undeclared"],
                        help="حقن خطأ متعمد لإثبات أن الاختبار يفشل ويعيد المهمة")
     p_run.add_argument("--language", default=None, choices=[None, "cpp", "python"])
     p_run.add_argument("--json", action="store_true")
@@ -201,6 +256,25 @@ def build_parser() -> argparse.ArgumentParser:
     p_handoff.add_argument("task_id")
     p_handoff.add_argument("--project", default="default")
     p_handoff.set_defaults(func=cmd_handoff)
+
+    p_contract = sub.add_parser("contract", help="يعرض عقد قسم: مسؤولياته ووكلاؤه وشروط نجاحه")
+    p_contract.add_argument("department")
+    p_contract.set_defaults(func=cmd_contract)
+
+    p_memory = sub.add_parser("memory", help="يعرض ذاكرة قسم مستقلة")
+    p_memory.add_argument("department")
+    p_memory.add_argument("--project", default="default")
+    p_memory.add_argument("--json", action="store_true")
+    p_memory.set_defaults(func=cmd_memory)
+
+    p_sources = sub.add_parser("sources", help="يعرض سجل المصادر وحالة الشبكة")
+    p_sources.set_defaults(func=cmd_sources)
+
+    p_consult = sub.add_parser("consult", help="استشارة محددة بين قسمين حسب العقود")
+    p_consult.add_argument("source")
+    p_consult.add_argument("target")
+    p_consult.add_argument("question")
+    p_consult.set_defaults(func=cmd_consult)
 
     p_demo = sub.add_parser("demo", help="عرض التوجيه على طلبات حقيقية")
     p_demo.add_argument("--json", action="store_true")

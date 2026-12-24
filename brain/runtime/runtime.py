@@ -8,7 +8,8 @@ from pathlib import Path
 from ..audit import AuditLog
 from ..config import AUDIT_FILE, PROJECTS_DIR
 from ..departments import DepartmentRegistry
-from .departments import ProgrammingDepartment
+from .consultation import ConsultationBroker, ConsultationDenied
+from .departments import ArchitectureDepartment, ProgrammingDepartment, ResearchDepartment
 from .handoff import build_handoff
 from .interface import DepartmentResult, DepartmentTask, InterfaceOnlyDepartment
 from .states import ARABIC, TaskState, transition
@@ -26,7 +27,11 @@ class DepartmentRuntime:
         self.audit = AuditLog(audit_path)
         self.max_attempts = max_attempts
         self.registry = DepartmentRegistry()
-        self.departments = {"programming": ProgrammingDepartment()}
+        self.departments = {
+            "programming": ProgrammingDepartment(self.audit),
+            "software_architecture": ArchitectureDepartment(self.audit),
+            "research_development": ResearchDepartment(self.audit),
+        }
         for spec in self.registry.all():
             if spec.key not in self.departments:
                 self.departments[spec.key] = InterfaceOnlyDepartment(spec.key, spec.name_ar)
@@ -124,6 +129,29 @@ class DepartmentRuntime:
         record["execution"]["final_state_ar"] = ARABIC[TaskState(record["state"])]
         self._save(record, record["project"])
         return record
+
+    # ---------- contracts and consultations ----------
+
+    def contracts(self) -> dict:
+        """عقد لكل الأقسام الاثني عشر: الثلاثة المنفذة بعقودها، والباقي من مواصفاتها."""
+        from .contract import contract_from_spec
+
+        published = {}
+        for spec in self.registry.all():
+            department = self.departments[spec.key]
+            contract = getattr(department, "contract", None)
+            published[spec.key] = contract or contract_from_spec(spec, department.executable)
+        return published
+
+    def contract(self, key: str) -> dict:
+        contract = self.contracts().get(key)
+        if contract is None:
+            raise KeyError(f"لا يوجد عقد منشور للقسم: {key}")
+        return contract.to_dict()
+
+    def consult(self, from_key: str, to_key: str, question: str, task_id: str = "") -> dict:
+        broker = ConsultationBroker(self.contracts(), self.audit, self.projects_dir)
+        return broker.consult(from_key, to_key, question, task_id=task_id)
 
     # ---------- reads ----------
 

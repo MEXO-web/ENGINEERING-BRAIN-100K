@@ -3,3 +3,5 @@ __pycache__/
 .sandbox-home/
 .sandbox-tmp/
 .versions/
+projects/
+logs/

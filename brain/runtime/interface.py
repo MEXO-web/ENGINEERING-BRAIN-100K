@@ -70,6 +70,39 @@ class DepartmentInterface(ABC):
         }
 
 
+class GenericDepartment(DepartmentInterface):
+    """قسم كامل: يقدّم وكيلاً لكل خطوة، والمحرك يدير الدورة."""
+
+    executable = True
+    author = None
+    reviewer = None
+    verifier = None
+    contract = None
+
+    def __init__(self, audit=None):
+        from .engine import ExecutionEngine
+
+        self.engine = ExecutionEngine(audit)
+
+    def build_context(self, task: "DepartmentTask", feedback: dict | None = None):
+        raise NotImplementedError
+
+    def execute(self, task: "DepartmentTask") -> DepartmentResult:
+        return self.engine.run(self, task)
+
+    def repair(self, task: "DepartmentTask", feedback: dict) -> DepartmentResult:
+        return self.engine.run(self, task, feedback=feedback)
+
+    def record_memory(self, task: "DepartmentTask", result: DepartmentResult) -> None:
+        from .memory import open_memory
+
+        memory = open_memory(task.workspace.root.parent.parent, self.key, self.key)
+        memory.add("decision" if result.ok else "problem",
+                   f"{self.key}: {'نجح' if result.ok else 'فشل'} تنفيذ الطلب",
+                   task_id=task.task_id,
+                   refs={"errors": result.errors[:3], "agents": result.agents_used})
+
+
 class InterfaceOnlyDepartment(DepartmentInterface):
     """قسم لم يُبنِ تنفيذه بعد: الواجهة موجودة، والتنفيذ يرفض بوضوح."""
 

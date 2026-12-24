@@ -1,4 +1,4 @@
-# ENGINEERING BRAIN 100K — code README (stages one and two)
+# ENGINEERING BRAIN 100K — code README (stages one to three)
 
 This repository holds a working local implementation of the specification in `README.md`.
 Stage one: project skeleton, central brain, specialised routing, operation log.
@@ -10,6 +10,14 @@ refuse to run.
 
 A real C++ task is compiled with g++ 11.4.0 and executed; the tester computes the expected value
 itself and compares it with the program's stdout. No success is recorded without that run.
+
+Stage three: the execution cycle is a shared engine (`brain/runtime/engine.py`); every department
+publishes a contract (responsibilities, task types, permitted agents, inputs, outputs, tools,
+quality standards, success and failure conditions, memory scope, consultation limits). Software
+Architecture and Research & Development execute through the same engine. Each department has its own
+memory that other departments cannot open. Consultations are bounded by contract. The research
+department verifies every cited source live (fetch, HTTP status, quote present) and refuses invented
+ones; with no source it must declare "no external source available" and low confidence.
 
 Requirements: Python 3.10+, standard library only. No network access is used.
 
@@ -26,6 +34,10 @@ python3 -m brain run "اكتب لي كود C++ فيه دالة بتحسب مجم
 python3 -m brain run "..." --project demo --inject wrong_sum     # proves the repair loop
 python3 -m brain run "..." --project demo --inject always_wrong  # proves failure ends as failed
 python3 -m brain handoff <task_id> --project demo
+python3 -m brain contract software_architecture
+python3 -m brain memory software_architecture --project demo
+python3 -m brain sources
+python3 -m brain consult programming cybersecurity "هل يجوز تخزين كلمة المرور كنص صريح؟"
 python3 -m unittest discover -s tests -t . -v
 ```
 
@@ -44,7 +56,11 @@ python3 -m unittest discover -s tests -t . -v
 ## Known limits
 
 - Classification is rule based, not semantic. An ambiguous request is refused rather than guessed.
-- Only the programming department executes. The other eleven are interface-only and refuse to run.
+- Programming, software architecture and research & development execute. The other nine are
+  interface-only, publish a contract, and refuse to run.
+- Research searches a curated two-entry source registry, not the open web.
+- The architecture plan and the research report are generated from fixed templates; the reviews and
+  the machine checks on them are real, the analysis is not.
 - The code agent writes C++ from a fixed template for the sum-of-array request shape; the build, the
   run and the comparison are real, the natural-language understanding is not.
 - Quality gates, knowledge base, project memory, permissions enforcement, versioning and the agent
