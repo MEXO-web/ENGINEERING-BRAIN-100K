@@ -32,7 +32,8 @@ class Retriever:
 
     def __init__(self, store, expand_arabic: bool = True, relevance_floor: bool = True,
                  arabic_mode: str = "off", abstain_below: float = 0.0,
-                 abstain_coverage: float = 0.0, abstain_generic: bool = False):
+                 abstain_coverage: float = 0.0, abstain_generic: bool = False,
+                 span_weight: float = 0.0, title_weight: float = 0.0):
         self.store = store
         self.expand_arabic = expand_arabic
         self.relevance_floor = relevance_floor
@@ -40,6 +41,8 @@ class Retriever:
         self.abstain_below = abstain_below      # عتبة الامتناع على أفضل درجة
         self.abstain_coverage = abstain_coverage  # عتبة الامتناع على نسبة تغطية كلمات السؤال
         self.abstain_generic = abstain_generic    # الامتناع إن طابق السؤال كلمات عامة فقط
+        self.span_weight = span_weight            # وزن تجمع الكلمات في نافذة واحدة
+        self.title_weight = title_weight          # وزن مطابقة عنوان المصدر
 
     # ---------- interpretations ----------
 
@@ -61,6 +64,21 @@ class Retriever:
         except ValueError:
             return 0.0
         return max(0.0, min(1.0, (year - 2015) / 12.0))
+
+    def _span_coverage(self, text: str, terms: list[str], window: int = 120) -> float:
+        """أفضل نافذة نصية: كم كلمة من السؤال تتجمع في نافذة واحدة (0..1)."""
+        if not terms:
+            return 0.0
+        lowered = text.lower()
+        best = 0
+        for term in terms:
+            start = lowered.find(term)
+            while start >= 0:
+                piece = lowered[start:start + window]
+                found = sum(1 for other in terms if other in piece)
+                best = max(best, found)
+                start = lowered.find(term, start + 1)
+        return best / len(terms)
 
     def _proximity(self, text: str, terms: list[str], window: int = 120) -> int:
         lowered = text.lower()
@@ -154,7 +172,10 @@ class Retriever:
             lexical = -float(row["score"]) if row["score"] is not None else 0.0
             recency = self._recency_bonus(chunk["published"])
             proximity = self._proximity(row["text"], terms)
-            total = lexical + recency * 0.5 + proximity * 0.2
+            span = self._span_coverage(row["text"], terms)
+            title_hit = sum(1 for term in terms if term in (row["title"] or "").lower())
+            total = (lexical + recency * 0.5 + proximity * 0.2
+                     + span * self.span_weight + title_hit * self.title_weight)
             reasons = [f"مطابقة نصية BM25 ({lexical:.3f})",
                        f"كلمات مطابقة في المقطع: {present}/{len(basis) if basis else 0}"]
             if expanded_terms:
@@ -165,6 +186,10 @@ class Retriever:
                 reasons.append(f"مصدر أحدث تاريخاً ({chunk['published']})")
             if proximity:
                 reasons.append(f"قرب الكلمات داخل المقطع ({proximity})")
+            if span:
+                reasons.append(f"تجمع كلمات السؤال في نافذة واحدة ({span:.2f})")
+            if title_hit:
+                reasons.append(f"كلمات السؤال في عنوان المصدر ({title_hit})")
             coverage = round(present / len(basis), 3) if basis else 0.0
             results.append({
                 "coverage": coverage,
