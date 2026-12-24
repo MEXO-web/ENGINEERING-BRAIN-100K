@@ -1,0 +1,83 @@
+{
+  "key": "error_analysis",
+  "name_ar": "قسم تحليل الأخطاء",
+  "name_en": "Error Analysis Department",
+  "mandate": "تحديد السبب الجذري لخطأ واقع وربطه بدليل، لا تخميناً.",
+  "concrete_worker": false,
+  "manager": {
+    "title": "مدير قسم تحليل الأخطاء",
+    "decides": [
+      "السبب الجذري",
+      "الدليل الكافي",
+      "هل العيب في الكود أم في القياس"
+    ],
+    "escalates_to": "brain.central"
+  },
+  "agents": [
+    {
+      "id": "err.triager",
+      "role": "تصنيف الخطأ وجمع الأثر",
+      "permissions": [
+        "read_all",
+        "kb_read"
+      ]
+    },
+    {
+      "id": "err.rootcause",
+      "role": "تحديد السبب الجذري",
+      "permissions": [
+        "read_all",
+        "kb_write"
+      ]
+    }
+  ],
+  "tools_policy": {
+    "allowed": [
+      "read_file",
+      "run_isolated_tests",
+      "kb_read",
+      "kb_write"
+    ],
+    "forbidden": [
+      "write_protected",
+      "publish"
+    ]
+  },
+  "quality_standard": {
+    "required_gates": [
+      "docs_evidence"
+    ],
+    "must_name_root_cause": true
+  },
+  "keywords": {
+    "خطأ": 3,
+    "أخطاء": 3,
+    "باج": 3,
+    "كراش": 3,
+    "توقف": 2.5,
+    "سبب جذري": 3.5,
+    "بيحصل": 1.5,
+    "مش شغال": 2.5,
+    "مش بيشتغل": 2.5,
+    "بيفشل": 2.5,
+    "bug": 3,
+    "crash": 3,
+    "error": 3,
+    "root cause": 3.5,
+    "debug": 3,
+    "traceback": 3,
+    "regression": 2.5
+  },
+  "consult_triggers": [
+    {
+      "term": "اختبار",
+      "consult": "testing_qa",
+      "why": "قد يكون العيب في الاختبار نفسه"
+    },
+    {
+      "term": "test",
+      "consult": "testing_qa",
+      "why": "قد يكون العيب في الاختبار نفسه"
+    }
+  ]
+}
