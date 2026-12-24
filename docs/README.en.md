@@ -1,4 +1,4 @@
-# ENGINEERING BRAIN 100K — code README (stages one to three)
+# ENGINEERING BRAIN 100K — code README (stages one to four)
 
 This repository holds a working local implementation of the specification in `README.md`.
 Stage one: project skeleton, central brain, specialised routing, operation log.
@@ -38,6 +38,10 @@ python3 -m brain contract software_architecture
 python3 -m brain memory software_architecture --project demo
 python3 -m brain sources
 python3 -m brain consult programming cybersecurity "هل يجوز تخزين كلمة المرور كنص صريح؟"
+python3 -m brain knowledge collect https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices --published 2026-10-31
+python3 -m brain knowledge search "WebGL errors"
+python3 -m brain knowledge verify "<claim>" --url <url> --quote "<quote>"
+python3 -m brain knowledge log
 python3 -m unittest discover -s tests -t . -v
 ```
 
@@ -51,6 +55,8 @@ python3 -m unittest discover -s tests -t . -v
 - `brain/config/*.json` — routing thresholds, split verbs, intent rules, agent permissions.
 - `tests/` — routing acceptance tests, central brain tests, audit tests.
 - `brain/runtime/` — execution engine: interface, runtime, states, workspace, handoff, manager, agents.
+- `brain/knowledge_engine/` — fetch (robots, rate limit, cache), chunk, BM25 retrieval with reasons,
+  evidence verification, confidence report, SQLite store with access log.
 - `docs/التقرير-العربي.md` — the Arabic report: what was built, test output, what is not built.
 
 ## Known limits

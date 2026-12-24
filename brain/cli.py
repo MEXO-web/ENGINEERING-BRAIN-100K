@@ -116,6 +116,23 @@ def cmd_run(args) -> int:
     return 0
 
 
+def cmd_knowledge(args) -> int:
+    from .knowledge_engine import KnowledgeEngine
+
+    engine = KnowledgeEngine(project=args.project)
+    if args.kb_command == "collect":
+        _print(engine.collect(args.url, published=args.published, license_hint=args.license or ""))
+    elif args.kb_command == "search":
+        _print(engine.search(args.query, limit=args.limit))
+    elif args.kb_command == "verify":
+        _print(engine.answer(args.claim, args.url, args.quote))
+    elif args.kb_command == "sources":
+        _print(engine.sources())
+    elif args.kb_command == "log":
+        _print(engine.request_log())
+    return 0
+
+
 def cmd_contract(args) -> int:
     from .runtime import DepartmentRuntime
 
@@ -275,6 +292,34 @@ def build_parser() -> argparse.ArgumentParser:
     p_consult.add_argument("target")
     p_consult.add_argument("question")
     p_consult.set_defaults(func=cmd_consult)
+
+    p_kb = sub.add_parser("knowledge", help="محرك المعرفة: جمع واسترجاع وتحقق")
+    kb_sub = p_kb.add_subparsers(dest="kb_command", required=True)
+
+    kb_collect = kb_sub.add_parser("collect")
+    kb_collect.add_argument("url")
+    kb_collect.add_argument("--published", default=None)
+    kb_collect.add_argument("--license", default=None)
+    kb_collect.add_argument("--project", default="general")
+
+    kb_search = kb_sub.add_parser("search")
+    kb_search.add_argument("query")
+    kb_search.add_argument("--limit", type=int, default=5)
+    kb_search.add_argument("--project", default="general")
+
+    kb_verify = kb_sub.add_parser("verify")
+    kb_verify.add_argument("claim")
+    kb_verify.add_argument("--url", required=True)
+    kb_verify.add_argument("--quote", default=None)
+    kb_verify.add_argument("--project", default="general")
+
+    kb_sources = kb_sub.add_parser("sources")
+    kb_sources.add_argument("--project", default="general")
+
+    kb_log = kb_sub.add_parser("log")
+    kb_log.add_argument("--project", default="general")
+
+    p_kb.set_defaults(func=cmd_knowledge)
 
     p_demo = sub.add_parser("demo", help="عرض التوجيه على طلبات حقيقية")
     p_demo.add_argument("--json", action="store_true")
