@@ -1,0 +1,70 @@
+{
+ "stage": 8,
+ "commit": "a0e5fd5",
+ "tag": "stage8-v0",
+ "tests": {
+  "before": {
+   "count": 80,
+   "run": "python3 -m unittest discover -s tests -t .",
+   "result": "OK"
+  },
+  "after": {
+   "count": 96,
+   "run": "python3 -m unittest discover -s tests -t .",
+   "result": "OK",
+   "added_file": "tests/test_tokenizer.py",
+   "added_count": 16,
+   "fresh_clone_verification": "129 ملفاً، صفر اختلاف في SHA-256، 96 اختباراً في الكلون"
+  }
+ },
+ "dev": {
+  "before": {
+   "answerable_success": 0.7317,
+   "answerable_count": 41,
+   "precision_at_3": 0.4715,
+   "recall_at_5": 0.2756,
+   "mrr": 0.6504,
+   "ndcg_at_5": 0.4622,
+   "en_success": 0.7647,
+   "ar_success": 0.5714,
+   "correct_refusals": 2,
+   "unanswerable_count": 7,
+   "traps_correct": 5,
+   "traps_count": 6
+  },
+  "after": {
+   "answerable_success": 0.7561,
+   "answerable_count": 41,
+   "precision_at_3": 0.4959,
+   "recall_at_5": 0.2779,
+   "mrr": 0.6748,
+   "ndcg_at_5": 0.4788,
+   "en_success": 0.7647,
+   "ar_success": 0.7143,
+   "correct_refusals": 2,
+   "unanswerable_count": 7,
+   "traps_correct": 5,
+   "traps_count": 6
+  },
+  "run_file": "eval_runs/stage8_V0.json"
+ },
+ "fixes": [
+  {
+   "id": "V0-a",
+   "name": "إصلاح التقطيع (retriever._tokens)",
+   "file": "brain/knowledge_engine/retriever.py",
+   "defect": "علامات الترقيم العربية داخل نطاق \\u0600-\\u06FF فتلتصق بآخر كلمة",
+   "evidence": "10 من 10 أسئلة عربية على dev و9 من 9 في مجموعة المرحلة السابعة؛ select؟ / etag؟ / unittest؟",
+   "effect": "A09 من فشل إلى المرتبة 1؛ لا خسائر"
+  },
+  {
+   "id": "V0-b",
+   "name": "إصلاح أداة التشخيص (rootcause خطوة 5)",
+   "file": "brain/knowledge_engine/rootcause.py",
+   "defect": "كانت تقارن كلمات السؤال الخام (عربية) بنص إنجليزي، فتصنّف كل سؤال عربي فقدان سياق",
+   "evidence": "بعد الإصلاح: A05 13/13، A09 31/31، E15 10/11 من المقاطع الذهبية تحتوي مصطلحات السؤال",
+   "effect": "chunking_lost_context على dev: 3 ← 0"
+  }
+ ],
+ "note": "الإصلاحان نزلا في التزام واحد (a0e5fd5) لأسباب تقنية، لكنهما مسجّلان منفصلين هنا: عيب في الاسترجاع، وعيب في أداة القياس. لا يُجمعان في سجل واحد."
+}

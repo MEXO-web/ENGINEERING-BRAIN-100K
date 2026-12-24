@@ -1,0 +1,101 @@
+{
+ "purpose": "حفظ التصنيف القديم والجديد مع دليلهما، ليكون إعادة التصنيف قابلة للتدقيق لا محواً صامتاً",
+ "dev_items": [
+  {
+   "id": "A05",
+   "question": "إزاي أحدد عدد الصفوف الراجعة من SELECT؟",
+   "old": {
+    "label": "chunking_lost_context",
+    "evidence": {
+     "gold_chunks_with_question_terms": 0,
+     "question_terms": 6,
+     "terms_used": [
+      "إزاي",
+      "أحدد",
+      "عدد",
+      "الصفوف",
+      "الراجعة",
+      "من",
+      "select؟"
+     ],
+     "why": "المصطلح اللاتيني الوحيد كان ملتصقاً بعلامة الاستفهام، فلم يطابق أي مقطع"
+    }
+   },
+   "new": {
+    "label": "ranking_failure",
+    "evidence": {
+     "gold_chunks": 13,
+     "gold_chunks_with_question_terms": 13,
+     "question_terms": 7,
+     "terms_used": [
+      "إزاي",
+      "أحدد",
+      "عدد",
+      "الصفوف",
+      "الراجعة",
+      "من",
+      "select"
+     ],
+     "gold_rank_uncapped": 7
+    }
+   }
+  },
+  {
+   "id": "A09",
+   "question": "إيه وظيفة ETag؟",
+   "old": {
+    "label": "chunking_lost_context",
+    "evidence": {
+     "gold_chunks_with_question_terms": 0,
+     "question_terms": 3,
+     "terms_used": [
+      "إيه",
+      "وظيفة",
+      "etag؟"
+     ],
+     "expansion": []
+    }
+   },
+   "new": {
+    "label": "no_failure",
+    "evidence": {
+     "gold_chunks": 31,
+     "gold_chunks_with_question_terms": 31,
+     "rank": 1,
+     "mrr": 1.0
+    }
+   }
+  },
+  {
+   "id": "E15",
+   "question": "إيه اللي بيشتغل مرة واحدة قبل كل الاختبارات في الكلاس؟",
+   "old": {
+    "label": "chunking_lost_context",
+    "evidence": {
+     "gold_chunks_with_question_terms": 0,
+     "question_terms": 8
+    }
+   },
+   "new": {
+    "label": "ranking_failure",
+    "evidence": {
+     "gold_chunks": 11,
+     "gold_chunks_with_question_terms": 10,
+     "question_terms": 10
+    }
+   }
+  }
+ ],
+ "distribution_after": {
+  "success": 31,
+  "ranking_failure": 8,
+  "ambiguous_or_imprecise": 2,
+  "chunking_lost_context": 0
+ },
+ "distribution_before": {
+  "success": 30,
+  "ranking_failure": 6,
+  "chunking_lost_context": 3,
+  "ambiguous_or_imprecise": 2
+ }
+}
