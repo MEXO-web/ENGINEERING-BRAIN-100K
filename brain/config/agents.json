@@ -1,0 +1,40 @@
+{
+  "agents": {
+    "brain.central": {
+      "role": "العقل المركزي: يفهم ويصنف ويوجه ويتابع ويسلم",
+      "permissions": ["route", "dispatch", "accept", "read_all", "record_memory"]
+    },
+    "dept.manager": {
+      "role": "مدير القسم المسؤول عن التنفيذ",
+      "permissions": ["execute", "write_project", "write_docs", "read_project", "request_consult", "record_memory", "run_isolated_tests"]
+    },
+    "qa.gate": {
+      "role": "بوابة الجودة: تختبر وتراجع وتحجب",
+      "permissions": ["run_tests", "review", "block", "read_all", "record_memory"]
+    },
+    "kb.curator": {
+      "role": "أمين قاعدة المعرفة",
+      "permissions": ["kb_read", "kb_write"]
+    },
+    "doc.verifier": {
+      "role": "مدقق التوثيق",
+      "permissions": ["read_all", "review"]
+    },
+    "guest.department": {
+      "role": "قسم بلا صلاحية كتابة: للاستشارة فقط",
+      "permissions": ["read_all", "write_docs"]
+    }
+  },
+  "protected_paths": [
+    "brain/*.py",
+    "brain/config/*",
+    "brain/departments/*",
+    "brain/knowledge/*.py",
+    "brain/quality/*",
+    "tests/*",
+    "tools/*",
+    ".git/*",
+    "*.pem",
+    "*.key"
+  ]
+}
