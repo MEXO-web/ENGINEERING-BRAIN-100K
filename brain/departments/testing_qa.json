@@ -1,0 +1,81 @@
+{
+  "key": "testing_qa",
+  "name_ar": "قسم الاختبار والجودة",
+  "name_en": "Testing & Quality Assurance Department",
+  "mandate": "إثبات أن التغيير يعمل: اختبارات وحدة وتكامل، وتغطية، ومنع الاعتماد بلا دليل.",
+  "concrete_worker": true,
+  "manager": {
+    "title": "مدير قسم الاختبار",
+    "decides": [
+      "ما يُختبر",
+      "حد القبول",
+      "إعادة المهمة لمن",
+      "ما يُحجب"
+    ],
+    "escalates_to": "brain.central"
+  },
+  "agents": [
+    {
+      "id": "qa.unittest",
+      "role": "اختبارات الوحدة",
+      "permissions": [
+        "write_project",
+        "run_tests",
+        "review"
+      ]
+    },
+    {
+      "id": "qa.integration",
+      "role": "اختبارات التكامل",
+      "permissions": [
+        "write_project",
+        "run_tests"
+      ]
+    },
+    {
+      "id": "qa.gatekeeper",
+      "role": "بوابة القبول",
+      "permissions": [
+        "review",
+        "block",
+        "read_all"
+      ]
+    }
+  ],
+  "tools_policy": {
+    "allowed": [
+      "read_file",
+      "write_project",
+      "run_tests",
+      "block"
+    ],
+    "forbidden": [
+      "publish",
+      "network",
+      "write_protected"
+    ]
+  },
+  "quality_standard": {
+    "required_gates": [
+      "unit_tests",
+      "integration_tests"
+    ],
+    "min_tests": 1,
+    "block_untested": true
+  },
+  "keywords": {
+    "اختبار": 3.5,
+    "اختبارات": 3.5,
+    "تغطية": 3,
+    "جودة": 2.5,
+    "فحص": 2,
+    "test": 3.5,
+    "tests": 3.5,
+    "qa": 3.5,
+    "coverage": 3,
+    "unit test": 3.5,
+    "integration": 2.5,
+    "assert": 2.5
+  },
+  "consult_triggers": []
+}
