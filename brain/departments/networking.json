@@ -1,0 +1,75 @@
+{
+  "key": "networking",
+  "name_ar": "قسم الشبكات",
+  "name_en": "Networking Department",
+  "mandate": "الاتصال بين الأنظمة: البروتوكولات، نقاط النهاية، والتوصيل.",
+  "concrete_worker": false,
+  "manager": {
+    "title": "مدير قسم الشبكات",
+    "decides": [
+      "البروتوكول",
+      "شكل الطلب والرد",
+      "حدود إعادة المحاولة",
+      "زمن المهلة"
+    ],
+    "escalates_to": "brain.central"
+  },
+  "agents": [
+    {
+      "id": "net.protocol",
+      "role": "تصميم الاتصال",
+      "permissions": [
+        "write_project",
+        "write_docs"
+      ]
+    },
+    {
+      "id": "net.checker",
+      "role": "فحص التوصيل",
+      "permissions": [
+        "read_project",
+        "run_isolated_tests"
+      ]
+    }
+  ],
+  "tools_policy": {
+    "allowed": [
+      "read_file",
+      "write_project",
+      "run_isolated_tests"
+    ],
+    "forbidden": [
+      "network",
+      "publish"
+    ]
+  },
+  "quality_standard": {
+    "required_gates": [
+      "docs_evidence",
+      "unit_tests"
+    ],
+    "state_timeouts": true
+  },
+  "keywords": {
+    "شبكة": 3,
+    "اتصال": 2.5,
+    "بروتوكول": 3,
+    "سوكيت": 3,
+    "خادم": 2,
+    "طلب": 1.5,
+    "network": 3,
+    "http": 3,
+    "tcp": 3,
+    "socket": 3,
+    "endpoint": 3,
+    "api": 2,
+    "dns": 3
+  },
+  "consult_triggers": [
+    {
+      "term": "أمان",
+      "consult": "cybersecurity",
+      "why": "كل اتصال خارجي سطح هجوم"
+    }
+  ]
+}
