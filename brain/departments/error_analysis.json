@@ -1,87 +1,83 @@
 {
-  "key": "database_engineering",
-  "name_ar": "قسم هندسة قواعد البيانات",
-  "name_en": "Database Engineering Department",
-  "mandate": "تصميم المخططات، الاستعلامات، الفهرسة، والترحيلات.",
-  "concrete_worker": true,
+  "key": "error_analysis",
+  "name_ar": "قسم تحليل الأخطاء",
+  "name_en": "Error Analysis Department",
+  "mandate": "تحديد السبب الجذري لخطأ واقع وربطه بدليل، لا تخميناً.",
+  "concrete_worker": false,
   "manager": {
-    "title": "مدير قسم قواعد البيانات",
+    "title": "مدير قسم تحليل الأخطاء",
     "decides": [
-      "المخطط",
-      "المفاتيح",
-      "الفهارس",
-      "طريقة الترحيل"
+      "السبب الجذري",
+      "الدليل الكافي",
+      "هل العيب في الكود أم في القياس"
     ],
     "escalates_to": "brain.central"
   },
   "agents": [
     {
-      "id": "db.schema",
-      "role": "تصميم المخطط",
+      "id": "err.triager",
+      "role": "تصنيف الخطأ وجمع الأثر",
       "permissions": [
-        "write_project",
-        "run_isolated_tests"
+        "read_all",
+        "kb_read"
       ]
     },
     {
-      "id": "db.query",
-      "role": "الاستعلامات والفهرسة",
+      "id": "err.rootcause",
+      "role": "تحديد السبب الجذري",
       "permissions": [
-        "write_project"
+        "read_all",
+        "kb_write"
       ]
     }
   ],
   "tools_policy": {
     "allowed": [
       "read_file",
-      "write_project",
-      "run_isolated_tests"
+      "run_isolated_tests",
+      "kb_read",
+      "kb_write"
     ],
     "forbidden": [
       "write_protected",
-      "publish",
-      "network"
+      "publish"
     ]
   },
   "quality_standard": {
     "required_gates": [
-      "sql_executes",
       "docs_evidence"
     ],
-    "require_primary_keys": true
+    "must_name_root_cause": true
   },
   "keywords": {
-    "قاعدة بيانات": 3.5,
-    "قواعد بيانات": 3.5,
-    "جدول": 2.5,
-    "جداول": 2.5,
-    "استعلام": 3,
-    "فهرسة": 3,
-    "مخطط": 2,
-    "ترحيل": 2.5,
-    "sql": 3,
-    "database": 3.5,
-    "query": 3,
-    "index": 2.5,
-    "schema": 2.5,
-    "migration": 2.5,
-    "table": 2.5
+    "خطأ": 3,
+    "أخطاء": 3,
+    "باج": 3,
+    "كراش": 3,
+    "توقف": 2.5,
+    "سبب جذري": 3.5,
+    "بيحصل": 1.5,
+    "مش شغال": 2.5,
+    "مش بيشتغل": 2.5,
+    "بيفشل": 2.5,
+    "bug": 3,
+    "crash": 3,
+    "error": 3,
+    "root cause": 3.5,
+    "debug": 3,
+    "traceback": 3,
+    "regression": 2.5
   },
   "consult_triggers": [
     {
-      "term": "أمان",
-      "consult": "cybersecurity",
-      "why": "المخطط والصلاحيات تحدد حماية البيانات"
+      "term": "اختبار",
+      "consult": "testing_qa",
+      "why": "قد يكون العيب في الاختبار نفسه"
     },
     {
-      "term": "security",
-      "consult": "cybersecurity",
-      "why": "المخطط والصلاحيات تحدد حماية البيانات"
-    },
-    {
-      "term": "أداء",
-      "consult": "performance",
-      "why": "الاستعلامات تحدد زمن الاستجابة"
+      "term": "test",
+      "consult": "testing_qa",
+      "why": "قد يكون العيب في الاختبار نفسه"
     }
   ]
 }

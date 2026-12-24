@@ -72,14 +72,63 @@ def cmd_task(args) -> int:
     return 0
 
 
+def cmd_run(args) -> int:
+    from .runtime import DepartmentRuntime
+
+    brain = CentralBrain()
+    record = brain.handle(args.request, project=args.project)
+    if record["status"] != "routed":
+        print("لم يتم التنفيذ: " + record["delivery"]["summary_ar"])
+        return 1
+    runtime = DepartmentRuntime()
+    record = runtime.run(record, params={"inject": args.inject, "language": args.language})
+    if args.json:
+        _print(record)
+        return 0
+    execution = record["execution"]
+    print(f"رقم المهمة: {record['task_id']}")
+    print(f"القسم: {record['route']['primary']}   قابل للتنفيذ: {execution['executable']}")
+    print(f"الحالة النهائية: {record['state']} ({execution.get('final_state_ar', '')})")
+    print(f"عدد المحاولات: {execution['attempts']}")
+    for index, run_result in enumerate(execution["runs"], start=1):
+        print(f"-- المحاولة {index}: {'ناجحة' if run_result['ok'] else 'فاشلة'}")
+        for note in run_result["notes"]:
+            print(f"   {note}")
+        if run_result["errors"]:
+            for error in run_result["errors"]:
+                print(f"   خطأ: {error}")
+    if record.get("handoff"):
+        print("-- حزمة التسليم:")
+        for item in record["handoff"]["files"]:
+            print(f"   {item['path']}  {item['bytes']} بايت  sha256={item['sha256'][:12]}")
+        print(f"   الاختبار: {record['handoff']['tests'].get('verdict')} | "
+              f"stdout={record['handoff']['tests'].get('stdout')!r} | "
+              f"exit={record['handoff']['tests'].get('exit_code')}")
+        print(f"   ملف المهمة: {record['task_file']}")
+    return 0
+
+
+def cmd_handoff(args) -> int:
+    from .runtime import DepartmentRuntime
+
+    runtime = DepartmentRuntime()
+    _print(runtime.handoff(args.task_id, args.project))
+    return 0
+
+
 def cmd_departments(args) -> int:
     brain = CentralBrain()
     departments = brain.departments()
     if args.json:
         _print(departments)
         return 0
+    from .runtime import DepartmentRuntime
+
+    runtime = DepartmentRuntime()
     for dept in departments:
-        print(f"{dept['key']:<24} {dept['name_ar']:<28} {dept['manager']}")
+        executable = getattr(runtime.departments[dept["key"]], "executable", False)
+        mark = "ينفّذ" if executable else "واجهة فقط"
+        print(f"{dept['key']:<24} {dept['name_ar']:<28} {dept['manager']:<22} {mark}")
     return 0
 
 
@@ -137,6 +186,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_audit.add_argument("--tail", type=int, default=20)
     p_audit.add_argument("--json", action="store_true")
     p_audit.set_defaults(func=cmd_audit)
+
+    p_run = sub.add_parser("run", help="يوجّه الطلب ثم ينفذه في القسم المسؤول")
+    p_run.add_argument("request")
+    p_run.add_argument("--project", default="default")
+    p_run.add_argument("--inject", default="none",
+                       choices=["none", "wrong_sum", "always_wrong"],
+                       help="حقن خطأ متعمد لإثبات أن الاختبار يفشل ويعيد المهمة")
+    p_run.add_argument("--language", default=None, choices=[None, "cpp", "python"])
+    p_run.add_argument("--json", action="store_true")
+    p_run.set_defaults(func=cmd_run)
+
+    p_handoff = sub.add_parser("handoff", help="يعرض حزمة تسليم مهمة")
+    p_handoff.add_argument("task_id")
+    p_handoff.add_argument("--project", default="default")
+    p_handoff.set_defaults(func=cmd_handoff)
 
     p_demo = sub.add_parser("demo", help="عرض التوجيه على طلبات حقيقية")
     p_demo.add_argument("--json", action="store_true")

@@ -1,83 +1,74 @@
 {
-  "key": "error_analysis",
-  "name_ar": "قسم تحليل الأخطاء",
-  "name_en": "Error Analysis Department",
-  "mandate": "تحديد السبب الجذري لخطأ واقع وربطه بدليل، لا تخميناً.",
+  "key": "artificial_intelligence",
+  "name_ar": "قسم الذكاء الاصطناعي",
+  "name_en": "Artificial Intelligence Department",
+  "mandate": "بناء وتقييم أنظمة التعلم والاستدلال: البيانات، النموذج، والقياس.",
   "concrete_worker": false,
   "manager": {
-    "title": "مدير قسم تحليل الأخطاء",
+    "title": "مدير قسم الذكاء الاصطناعي",
     "decides": [
-      "السبب الجذري",
-      "الدليل الكافي",
-      "هل العيب في الكود أم في القياس"
+      "نوع النموذج",
+      "معيار التقييم",
+      "حدود البيانات",
+      "متى نقول إنه لم ينجح"
     ],
     "escalates_to": "brain.central"
   },
   "agents": [
     {
-      "id": "err.triager",
-      "role": "تصنيف الخطأ وجمع الأثر",
+      "id": "ai.modeler",
+      "role": "بناء النموذج",
       "permissions": [
-        "read_all",
-        "kb_read"
+        "write_project",
+        "run_isolated_tests"
       ]
     },
     {
-      "id": "err.rootcause",
-      "role": "تحديد السبب الجذري",
+      "id": "ai.evaluator",
+      "role": "قياس الجودة",
       "permissions": [
-        "read_all",
-        "kb_write"
+        "read_project",
+        "run_isolated_tests",
+        "review"
       ]
     }
   ],
   "tools_policy": {
     "allowed": [
       "read_file",
-      "run_isolated_tests",
-      "kb_read",
-      "kb_write"
+      "write_project",
+      "run_isolated_tests"
     ],
     "forbidden": [
-      "write_protected",
-      "publish"
+      "publish",
+      "network"
     ]
   },
   "quality_standard": {
     "required_gates": [
+      "unit_tests",
       "docs_evidence"
     ],
-    "must_name_root_cause": true
+    "must_state_evaluation_metric": true
   },
   "keywords": {
-    "خطأ": 3,
-    "أخطاء": 3,
-    "باج": 3,
-    "كراش": 3,
-    "توقف": 2.5,
-    "سبب جذري": 3.5,
-    "بيحصل": 1.5,
-    "مش شغال": 2.5,
-    "مش بيشتغل": 2.5,
-    "بيفشل": 2.5,
-    "bug": 3,
-    "crash": 3,
-    "error": 3,
-    "root cause": 3.5,
-    "debug": 3,
-    "traceback": 3,
-    "regression": 2.5
+    "ذكاء اصطناعي": 3.5,
+    "نموذج": 2.5,
+    "تدريب": 3,
+    "شبكة عصبية": 3,
+    "تعلم": 2.5,
+    "استدلال": 2.5,
+    "llm": 3,
+    "model": 2.5,
+    "training": 3,
+    "inference": 2.5,
+    "embedding": 3
   },
   "consult_triggers": [
     {
-      "term": "اختبار",
-      "consult": "testing_qa",
-      "why": "قد يكون العيب في الاختبار نفسه"
-    },
-    {
-      "term": "test",
-      "consult": "testing_qa",
-      "why": "قد يكون العيب في الاختبار نفسه"
+      "term": "بيانات",
+      "consult": "database_engineering",
+      "why": "تدفق البيانات ومصدرها"
     }
   ]
 }
