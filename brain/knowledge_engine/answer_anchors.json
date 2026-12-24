@@ -1,0 +1,81 @@
+{
+ "_note": "مراسي الجواب المعتمدة. المراسي القديمة (gold_anchor) باقية كما هي في eval_set.py ولم تُمس. كل نص هنا منقول حرفياً من المخزن وتحقّق منه بمطابقة نصية.",
+ "frozen_with": "stage eight, approved by the user; six anchors as sent in the audit report",
+ "items": {
+  "E07": {
+   "old_anchor": "500",
+   "answer_chunk": "SRC-b1b13a12aee7-C591",
+   "answer_anchor": "The 500 (Internal Server Error) status code indicates that the server encountered an unexpected condition",
+   "index_chunks": [
+    "SRC-b1b13a12aee7-C754"
+   ],
+   "why": "نص المادة §15.6.1 الذي يشرح معنى الكود"
+  },
+  "E05": {
+   "old_anchor": "case-insensitive",
+   "answer_chunk": "SRC-b1b13a12aee7-C106",
+   "answer_anchor": "Field names are case-insensitive and ought to be registered within the",
+   "index_chunks": [
+    "SRC-b1b13a12aee7-C741"
+   ],
+   "why": "تعريف حالة أسماء الحقول في RFC 9110"
+  },
+  "E11": {
+   "old_anchor": "errors",
+   "answer_chunk": "SRC-57b68b0414ca-C004",
+   "answer_anchor": "Your application should run without generating any WebGL errors (as returned by getError )",
+   "index_chunks": [
+    "SRC-57b68b0414ca-C003"
+   ],
+   "why": "نص قسم معالجة أخطاء WebGL"
+  },
+  "T10": {
+   "old_anchor": "Basic example",
+   "answer_chunk": "SRC-549e6e6ca1a2-C005",
+   "answer_anchor": "Basic example ¶ The unittest module provides a rich set of tools for constructing and running tests",
+   "index_chunks": [
+    "SRC-549e6e6ca1a2-C000",
+    "SRC-549e6e6ca1a2-C143",
+    "SRC-549e6e6ca1a2-C144"
+   ],
+   "why": "بداية القسم المطلوب في وثائق unittest"
+  },
+  "T14": {
+   "old_anchor": "expected failures",
+   "answer_chunk": "SRC-549e6e6ca1a2-C033",
+   "answer_anchor": "Expected failures use the @expectedFailure decorator",
+   "index_chunks": [
+    "SRC-549e6e6ca1a2-C000",
+    "SRC-549e6e6ca1a2-C144"
+   ],
+   "why": "الجملة التي تفسر الفرق بين الفشل المتوقع والخطأ"
+  },
+  "E09": {
+   "old_anchor": "python -m unittest",
+   "answer_chunk": "SRC-549e6e6ca1a2-C016",
+   "answer_anchor": "The basic command-line usage is: cd project_directory python - m unittest discover",
+   "index_chunks": [],
+   "why": "الأمر الفعلي لتشغيل اختبار من سطر الأوامر"
+  }
+ },
+ "proposed_not_frozen": {
+  "D01": {
+   "old_anchor": "LIMIT",
+   "answer_chunk": "SRC-a1ebb4cb1d11-C079",
+   "answer_anchor": "The LIMIT clause is used to place an upper bound on the number of rows returned by the entire SELECT statement",
+   "status": "مقترح بعد إصلاح المصدر، ينتظر موافقة المستخدم"
+  },
+  "A05": {
+   "old_anchor": "LIMIT",
+   "answer_chunk": "SRC-a1ebb4cb1d11-C079",
+   "answer_anchor": "The LIMIT clause is used to place an upper bound on the number of rows returned by the entire SELECT statement",
+   "status": "مقترح، نفس جواب D01 لأنه نفس السؤال بالعربية"
+  },
+  "E01": {
+   "old_anchor": "LIMIT",
+   "answer_chunk": "SRC-a1ebb4cb1d11-C080",
+   "answer_anchor": "the SELECT returns the first N rows of its result set only",
+   "status": "مقترح بعد إصلاح المصدر، ينتظر موافقة المستخدم"
+  }
+ }
+}
