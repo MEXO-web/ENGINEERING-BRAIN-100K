@@ -1,0 +1,43 @@
+{
+ "captured_at": "2026-12-24T23:09:32+00:00",
+ "runtime_values": {
+  "title_column_weight": 1.0,
+  "text_column_weight": 1.0,
+  "per_source_cap": 3,
+  "title_weight": 0.0,
+  "span_weight": 0.0,
+  "abstain_below": 0.0,
+  "abstain_coverage": 0.0,
+  "abstain_generic": false,
+  "expand_arabic": true,
+  "relevance_floor": true,
+  "arabic_mode": "off",
+  "stop_match": [],
+  "stop_proximity": []
+ },
+ "code_lines": [
+  "\"SELECT f.chunk_id, f.text, f.title, bm25(chunks_fts, 1.0, ?, ?) AS score\"",
+  "if per_source.get(item[\"source_id\"], 0) >= self.per_source_cap:",
+  "per_source[item[\"source_id\"]] = per_source.get(item[\"source_id\"], 0) + 1"
+ ],
+ "recheck": {
+  "file": "eval_runs/stage8_baseline_recheck.json",
+  "ts": "2026-12-24T23:05:32+00:00",
+  "answerable_success": 0.7561,
+  "identical_to_v0": true
+ },
+ "v2_files": {
+  "eval_runs/stage8_V2a_match.json": {
+   "sha256": "afffc9ca457d678f57a6aa2703c0584707697f00e12a86e07bbe6ef9da2fc275",
+   "bytes": 46669,
+   "mtime": "2026-12-25T01:05:21",
+   "modified_after_run": false
+  },
+  "eval_runs/stage8_V2b_prox.json": {
+   "sha256": "6b5eaa15b4ae85048be3aee5aa3bf566c2eea08e15126a0bb10fa91d27c0d64b",
+   "bytes": 50195,
+   "mtime": "2026-12-25T01:05:22",
+   "modified_after_run": false
+  }
+ }
+}
