@@ -1,4 +1,4 @@
-# ENGINEERING BRAIN 100K — code README (stages one to six)
+# ENGINEERING BRAIN 100K — code README (stages one to seven)
 
 This repository holds a working local implementation of the specification in `README.md`.
 Stage one: project skeleton, central brain, specialised routing, operation log.
