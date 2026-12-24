@@ -1,0 +1,285 @@
+{
+ "stage": 8,
+ "variant": "V1",
+ "commit": "f972272",
+ "tag": "stage8-v1",
+ "purpose": "تثبيت كل نتائج V1: تشغيل وزن النص الموسوم، وتشغيلا وزن العنوان",
+ "runs": {
+  "text_weight_2": {
+   "file": "eval_runs/stage8_V1_title2.json",
+   "note": "تشغيل أول بوسيطين، أثرهما على عمود النص لا العنوان",
+   "numbers": {
+    "answerable_success": 0.7561,
+    "answerable_count": 41,
+    "precision_at_3": 0.4715,
+    "recall_at_5": 0.2765,
+    "mrr": 0.6789,
+    "ndcg_at_5": 0.4735,
+    "en_success": 0.7647,
+    "ar_success": 0.7143,
+    "correct_refusals": 2,
+    "unanswerable_count": 7,
+    "traps_correct": 6,
+    "traps_count": 6
+   }
+  },
+  "text_weight_3": {
+   "file": "eval_runs/stage8_V1_title3.json",
+   "note": "نفس الخطأ، وزن نص 3.0",
+   "numbers": {
+    "answerable_success": 0.7561,
+    "answerable_count": 41,
+    "precision_at_3": 0.4634,
+    "recall_at_5": 0.2716,
+    "mrr": 0.6707,
+    "ndcg_at_5": 0.464,
+    "en_success": 0.7647,
+    "ar_success": 0.7143,
+    "correct_refusals": 2,
+    "unanswerable_count": 7,
+    "traps_correct": 6,
+    "traps_count": 6
+   }
+  },
+  "title_weight_2": {
+   "file": "eval_runs/stage8_V1_title2_true.json",
+   "numbers": {
+    "answerable_success": 0.7561,
+    "answerable_count": 41,
+    "precision_at_3": 0.4959,
+    "recall_at_5": 0.2779,
+    "mrr": 0.687,
+    "ndcg_at_5": 0.484,
+    "en_success": 0.7647,
+    "ar_success": 0.7143,
+    "correct_refusals": 2,
+    "unanswerable_count": 7,
+    "traps_correct": 5,
+    "traps_count": 6
+   }
+  },
+  "title_weight_3": {
+   "file": "eval_runs/stage8_V1_title3_true.json",
+   "numbers": {
+    "answerable_success": 0.7561,
+    "answerable_count": 41,
+    "precision_at_3": 0.5041,
+    "recall_at_5": 0.2787,
+    "mrr": 0.687,
+    "ndcg_at_5": 0.4881,
+    "en_success": 0.7647,
+    "ar_success": 0.7143,
+    "correct_refusals": 2,
+    "unanswerable_count": 7,
+    "traps_correct": 5,
+    "traps_count": 6
+   }
+  }
+ },
+ "gold_ranks_uncapped": {
+  "baseline": {
+   "T14": {
+    "gold_rank": 19,
+    "margin": 7.879
+   },
+   "D01": {
+    "gold_rank": 7,
+    "margin": 6.09
+   },
+   "E01": {
+    "gold_rank": 14,
+    "margin": 4.224
+   },
+   "E03": {
+    "gold_rank": 7,
+    "margin": 3.092
+   },
+   "E07": {
+    "gold_rank": 24,
+    "margin": 3.465
+   },
+   "E09": {
+    "gold_rank": 7,
+    "margin": 9.645
+   }
+  },
+  "text2": {
+   "T14": {
+    "gold_rank": 22,
+    "margin": 9.124
+   },
+   "D01": {
+    "gold_rank": 8,
+    "margin": 7.735
+   },
+   "E01": {
+    "gold_rank": 19,
+    "margin": 6.745
+   },
+   "E03": {
+    "gold_rank": 8,
+    "margin": 4.866
+   },
+   "E07": {
+    "gold_rank": 38,
+    "margin": 5.413
+   },
+   "E09": {
+    "gold_rank": 6,
+    "margin": 11.081
+   }
+  },
+  "text3": {
+   "T14": {
+    "gold_rank": 22,
+    "margin": 9.683
+   },
+   "D01": {
+    "gold_rank": 8,
+    "margin": 8.517
+   },
+   "E01": {
+    "gold_rank": 23,
+    "margin": 8.243
+   },
+   "E03": {
+    "gold_rank": 8,
+    "margin": 5.907
+   },
+   "E07": {
+    "gold_rank": 39,
+    "margin": 6.109
+   },
+   "E09": {
+    "gold_rank": 6,
+    "margin": 11.782
+   }
+  },
+  "title2": {
+   "T14": {
+    "gold_rank": 21,
+    "margin": 7.878
+   },
+   "D01": {
+    "gold_rank": 8,
+    "margin": 6.32
+   },
+   "E01": {
+    "gold_rank": 14,
+    "margin": 4.224
+   },
+   "E03": {
+    "gold_rank": 7,
+    "margin": 2.806
+   },
+   "E07": {
+    "gold_rank": 24,
+    "margin": 3.465
+   },
+   "E09": {
+    "gold_rank": 7,
+    "margin": 9.645
+   }
+  },
+  "title3": {
+   "T14": {
+    "gold_rank": 22,
+    "margin": 7.876
+   },
+   "D01": {
+    "gold_rank": 8,
+    "margin": 6.467
+   },
+   "E01": {
+    "gold_rank": 14,
+    "margin": 4.224
+   },
+   "E03": {
+    "gold_rank": 7,
+    "margin": 2.693
+   },
+   "E07": {
+    "gold_rank": 24,
+    "margin": 3.465
+   },
+   "E09": {
+    "gold_rank": 7,
+    "margin": 9.645
+   }
+  }
+ },
+ "ranks_note": "الرتبة الحقيقية للمقطع الذهبي بلا سقف المصدر، لكل وزن، مع الأساس",
+ "improvement_without_a_passing_question": {
+  "title_weight_3": {
+   "precision_at_3": [
+    0.4959,
+    0.5041
+   ],
+   "mrr": [
+    0.6748,
+    0.687
+   ],
+   "ndcg_at_5": [
+    0.4788,
+    0.4881
+   ],
+   "answerable_success": [
+    0.7561,
+    0.7561
+   ],
+   "statement": "P@3 وMRR وnDCG تحسّنوا، وعدد الأسئلة الناجحة لم يزد سؤالاً واحداً. هذا ترتيب أفضل داخل أسئلة ناجحة أصلاً، وليس استرجاعاً جديداً."
+  },
+  "text_weight_2": {
+   "precision_at_3": [
+    0.4959,
+    0.4715
+   ],
+   "mrr": [
+    0.6748,
+    0.6789
+   ],
+   "ndcg_at_5": [
+    0.4788,
+    0.4735
+   ],
+   "answerable_success": [
+    0.7561,
+    0.7561
+   ],
+   "traps": [
+    5,
+    6
+   ]
+  }
+ },
+ "settings_reverted_and_checked": {
+  "how": "تشغيل فعلي لا افتراض: eval_runs/stage8_baseline_recheck.json",
+  "defaults": {
+   "title_column_weight": 1.0,
+   "text_column_weight": 1.0,
+   "per_source_cap": 3,
+   "title_weight": 0.0,
+   "span_weight": 0.0,
+   "abstain_below": 0.0,
+   "abstain_coverage": 0.0,
+   "abstain_generic": false,
+   "stop_match": 0,
+   "stop_proximity": 0
+  },
+  "result": {
+   "answerable_success": 0.7561,
+   "answerable_count": 41,
+   "precision_at_3": 0.4959,
+   "recall_at_5": 0.2779,
+   "mrr": 0.6748,
+   "ndcg_at_5": 0.4788,
+   "en_success": 0.7647,
+   "ar_success": 0.7143,
+   "correct_refusals": 2,
+   "unanswerable_count": 7,
+   "traps_correct": 5,
+   "traps_count": 6
+  },
+  "equals_v0": true
+ }
+}

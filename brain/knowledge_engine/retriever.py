@@ -44,7 +44,9 @@ class Retriever:
                  arabic_mode: str = "off", abstain_below: float = 0.0,
                  abstain_coverage: float = 0.0, abstain_generic: bool = False,
                  span_weight: float = 0.0, title_weight: float = 0.0,
-                 title_column_weight: float = 1.0):
+                 title_column_weight: float = 1.0, text_column_weight: float = 1.0,
+                 stop_match: frozenset | set | None = None,
+                 stop_proximity: frozenset | set | None = None):
         self.store = store
         self.expand_arabic = expand_arabic
         self.relevance_floor = relevance_floor
@@ -55,7 +57,10 @@ class Retriever:
         self.span_weight = span_weight            # وزن تجمع الكلمات في نافذة واحدة
         self.title_weight = title_weight          # وزن مطابقة عنوان المصدر (إشارة إضافية)
         self.title_column_weight = title_column_weight  # وزن عمود العنوان داخل bm25 نفسه
+        self.text_column_weight = text_column_weight    # وزن عمود النص (للقياس والمقارنة)
         self.per_source_cap = 3                   # أقصى عدد مقاطع من مصدر واحد في النتيجة
+        self.stop_match = frozenset(stop_match or ())          # كلمات تُستبعد من المطابقة فقط
+        self.stop_proximity = frozenset(stop_proximity or ())  # كلمات تُستبعد من حساب القرب فقط
 
     # ---------- interpretations ----------
 
@@ -144,15 +149,18 @@ class Retriever:
             return {"query": query, "mode": "lexical", "semantic": self.SEMANTIC_STATUS,
                     "results": [], "note": "الاستعلام فارغ: لا توجد كلمات للبحث"}
 
-        match_query = " OR ".join(f'"{term}"' for term in terms)
+        # الاستبعاد هنا قرار في الدرجة فقط: نص السؤال عند المستخدم لا يتغير.
+        match_terms = [t for t in terms if t not in self.stop_match] or terms
+        prox_terms = [t for t in terms if t not in self.stop_proximity] or terms
+        match_query = " OR ".join(f'"{term}"' for term in match_terms)
         try:
             # أوزان أعمدة bm25 موضعية على كل الأعمدة بالترتيب: chunk_id (غير مفهرس)، text، title.
             # لذلك وزن العنوان هو الوسيط الثالث: bm25(fts, 1.0, 1.0, w_title). القيمة 1.0 = السلوك الأصلي.
             # (وسيطان فقط يعنيان وزن text، وقد قِيس ذلك وأُثبت أنه لا يمس العنوان.)
             rows = self.store.conn.execute(
-                "SELECT f.chunk_id, f.text, f.title, bm25(chunks_fts, 1.0, 1.0, ?) AS score"
+                "SELECT f.chunk_id, f.text, f.title, bm25(chunks_fts, 1.0, ?, ?) AS score"
                 " FROM chunks_fts f WHERE chunks_fts MATCH ? ORDER BY score LIMIT 40",
-                (self.title_column_weight, match_query),
+                (self.text_column_weight, self.title_column_weight, match_query),
             ).fetchall()
         except Exception:
             rows = []
@@ -187,8 +195,8 @@ class Retriever:
                     continue
             lexical = -float(row["score"]) if row["score"] is not None else 0.0
             recency = self._recency_bonus(chunk["published"])
-            proximity = self._proximity(row["text"], terms)
-            span = self._span_coverage(row["text"], terms)
+            proximity = self._proximity(row["text"], prox_terms)
+            span = self._span_coverage(row["text"], prox_terms)
             title_hit = sum(1 for term in terms if term in (row["title"] or "").lower())
             total = (lexical + recency * 0.5 + proximity * 0.2
                      + span * self.span_weight + title_hit * self.title_weight)

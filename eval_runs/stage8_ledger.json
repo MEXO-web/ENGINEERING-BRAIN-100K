@@ -175,6 +175,67 @@
    "gains": [],
    "losses": [],
    "decision": "مرفوض ومُعاد إلى وزن 1.0: صفر أسئلة مستهدفة تحوّلت، والنجاح الكلي 0.7561 بلا تغيير، والرتب المستهدفة بلا تحسن. السبب البنيوي: العنوان على مستوى المصدر، فكل مقاطع المصدر تحمل العنوان نفسه."
+  },
+  {
+   "id": "V2a",
+   "title": "استبعاد الكلمات منخفضة القيمة من المطابقة فقط (القرب كما هو)",
+   "settings": {
+    "stop_match": "LOW_VALUE (31 كلمة)",
+    "stop_proximity": "لا شيء"
+   },
+   "run_files": [
+    "eval_runs/stage8_V2a_match.json"
+   ],
+   "result": {
+    "answerable_success": 0.7561,
+    "answerable_count": 41,
+    "precision_at_3": 0.5203,
+    "recall_at_5": 0.2802,
+    "mrr": 0.7073,
+    "ndcg_at_5": 0.5027,
+    "en_success": 0.7647,
+    "ar_success": 0.7143,
+    "correct_refusals": 5,
+    "unanswerable_count": 7,
+    "traps_correct": 5,
+    "traps_count": 6
+   },
+   "gains": [],
+   "losses": [],
+   "changed_questions": {
+    "U05": "بلا جواب: صار رفضاً صحيحاً",
+    "U09": "بلا جواب: صار رفضاً صحيحاً",
+    "U12": "بلا جواب: صار رفضاً صحيحاً"
+   },
+   "decision": "مرفوض: صفر أسئلة مستهدفة تحوّلت، والنجاح الكلي 0.7561 كما هو. رُجع إلى إعدادات V0 (قوائم الاستبعاد فارغة). الأثر الجانبي مسجّل: الرفض الصحيح 2/7 ← 5/7 بمجرد اختفاء الكلمات الشائعة، بلا آلية امتناع."
+  },
+  {
+   "id": "V2b",
+   "title": "استبعاد الكلمات منخفضة القيمة من حساب القرب فقط (المطابقة كما هي)",
+   "settings": {
+    "stop_match": "لا شيء",
+    "stop_proximity": "LOW_VALUE (31 كلمة)"
+   },
+   "run_files": [
+    "eval_runs/stage8_V2b_prox.json"
+   ],
+   "result": {
+    "answerable_success": 0.7561,
+    "answerable_count": 41,
+    "precision_at_3": 0.5041,
+    "recall_at_5": 0.2766,
+    "mrr": 0.7033,
+    "ndcg_at_5": 0.4886,
+    "en_success": 0.7647,
+    "ar_success": 0.7143,
+    "correct_refusals": 2,
+    "unanswerable_count": 7,
+    "traps_correct": 5,
+    "traps_count": 6
+   },
+   "gains": [],
+   "losses": [],
+   "decision": "مرفوض: صفر أسئلة مستهدفة تحوّلت، والرفض الصحيح 2/7 كما هو."
   }
  ],
  "rootcause_distribution_after": {
