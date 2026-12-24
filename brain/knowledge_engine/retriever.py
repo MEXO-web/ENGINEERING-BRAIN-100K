@@ -43,7 +43,8 @@ class Retriever:
     def __init__(self, store, expand_arabic: bool = True, relevance_floor: bool = True,
                  arabic_mode: str = "off", abstain_below: float = 0.0,
                  abstain_coverage: float = 0.0, abstain_generic: bool = False,
-                 span_weight: float = 0.0, title_weight: float = 0.0):
+                 span_weight: float = 0.0, title_weight: float = 0.0,
+                 title_column_weight: float = 1.0):
         self.store = store
         self.expand_arabic = expand_arabic
         self.relevance_floor = relevance_floor
@@ -52,7 +53,9 @@ class Retriever:
         self.abstain_coverage = abstain_coverage  # عتبة الامتناع على نسبة تغطية كلمات السؤال
         self.abstain_generic = abstain_generic    # الامتناع إن طابق السؤال كلمات عامة فقط
         self.span_weight = span_weight            # وزن تجمع الكلمات في نافذة واحدة
-        self.title_weight = title_weight          # وزن مطابقة عنوان المصدر
+        self.title_weight = title_weight          # وزن مطابقة عنوان المصدر (إشارة إضافية)
+        self.title_column_weight = title_column_weight  # وزن عمود العنوان داخل bm25 نفسه
+        self.per_source_cap = 3                   # أقصى عدد مقاطع من مصدر واحد في النتيجة
 
     # ---------- interpretations ----------
 
@@ -143,10 +146,13 @@ class Retriever:
 
         match_query = " OR ".join(f'"{term}"' for term in terms)
         try:
+            # أوزان أعمدة bm25 موضعية على كل الأعمدة بالترتيب: chunk_id (غير مفهرس)، text، title.
+            # لذلك وزن العنوان هو الوسيط الثالث: bm25(fts, 1.0, 1.0, w_title). القيمة 1.0 = السلوك الأصلي.
+            # (وسيطان فقط يعنيان وزن text، وقد قِيس ذلك وأُثبت أنه لا يمس العنوان.)
             rows = self.store.conn.execute(
-                "SELECT f.chunk_id, f.text, f.title, bm25(chunks_fts) AS score"
+                "SELECT f.chunk_id, f.text, f.title, bm25(chunks_fts, 1.0, 1.0, ?) AS score"
                 " FROM chunks_fts f WHERE chunks_fts MATCH ? ORDER BY score LIMIT 40",
-                (match_query,),
+                (self.title_column_weight, match_query),
             ).fetchall()
         except Exception:
             rows = []
@@ -218,7 +224,7 @@ class Retriever:
         diversified: list[dict] = []
         per_source: dict[str, int] = {}
         for item in results:
-            if per_source.get(item["source_id"], 0) >= 3:
+            if per_source.get(item["source_id"], 0) >= self.per_source_cap:
                 continue
             per_source[item["source_id"]] = per_source.get(item["source_id"], 0) + 1
             diversified.append(item)

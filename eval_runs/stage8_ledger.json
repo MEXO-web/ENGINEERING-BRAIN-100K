@@ -53,6 +53,128 @@
    },
    "decision": "مقبول: إصلاح عيب مُثبت بلا أي خسارة. الزيادة سؤال واحد (+0.024)، أقل من حد +2 الموضوع للتحسينات، لكنه إصلاح صحّة لا ضبط أوزان.",
    "regressions": []
+  },
+  {
+   "id": "V1-setup-error",
+   "title": "تشغيل أول بوسيطي وزن ظُني أنهما للعنوان وهما للنص (bm25 موضعي على كل الأعمدة)",
+   "settings": {
+    "call": "bm25(chunks_fts, 1.0, w)",
+    "actual_effect": "وزن عمود النص"
+   },
+   "proof": {
+    "title_only_chunk_two_args_w2": 4.4331,
+    "title_only_chunk_three_args_w2": 6.2082
+   },
+   "run_files": [
+    "eval_runs/stage8_V1_title2.json",
+    "eval_runs/stage8_V1_title3.json"
+   ],
+   "results": {
+    "text_weight_2": {
+     "answerable_success": 0.7561,
+     "precision_at_3": 0.4715,
+     "recall_at_5": 0.2765,
+     "mrr": 0.6789,
+     "ndcg_at_5": 0.4735,
+     "en_success": 0.7647,
+     "ar_success": 0.7143,
+     "correct_refusals": 2,
+     "unanswerable_count": 7,
+     "traps_correct": 6,
+     "traps_count": 6
+    },
+    "text_weight_3": {
+     "answerable_success": 0.7561,
+     "precision_at_3": 0.4634,
+     "recall_at_5": 0.2716,
+     "mrr": 0.6707,
+     "ndcg_at_5": 0.464,
+     "en_success": 0.7647,
+     "ar_success": 0.7143,
+     "correct_refusals": 2,
+     "unanswerable_count": 7,
+     "traps_correct": 6,
+     "traps_count": 6
+    }
+   },
+   "gains": [
+    "X01"
+   ],
+   "losses": [],
+   "decision": "محفوظ كتجربة وزن نص، لا يُنسب إلى العنوان، ولم يُقبل لأنه لا يحقق شرط تحوّل سؤال مستهدف"
+  },
+  {
+   "id": "V1",
+   "title": "وزن عمود العنوان داخل bm25 (الوسيط الثالث): 2.0 ثم 3.0",
+   "settings": {
+    "call": "bm25(chunks_fts, 1.0, 1.0, w_title)",
+    "w_tried": [
+     2.0,
+     3.0
+    ],
+    "everything_else": "إعدادات V0 كما هي: بلا كلمات وظيفية، بلا سقف مختلف، بلا أرقام"
+   },
+   "run_files": [
+    "eval_runs/stage8_V1_title2_true.json",
+    "eval_runs/stage8_V1_title3_true.json"
+   ],
+   "results": {
+    "title_weight_2": {
+     "answerable_success": 0.7561,
+     "precision_at_3": 0.4959,
+     "recall_at_5": 0.2779,
+     "mrr": 0.687,
+     "ndcg_at_5": 0.484,
+     "en_success": 0.7647,
+     "ar_success": 0.7143,
+     "correct_refusals": 2,
+     "unanswerable_count": 7,
+     "traps_correct": 5,
+     "traps_count": 6
+    },
+    "title_weight_3": {
+     "answerable_success": 0.7561,
+     "precision_at_3": 0.5041,
+     "recall_at_5": 0.2787,
+     "mrr": 0.687,
+     "ndcg_at_5": 0.4881,
+     "en_success": 0.7647,
+     "ar_success": 0.7143,
+     "correct_refusals": 2,
+     "unanswerable_count": 7,
+     "traps_correct": 5,
+     "traps_count": 6
+    }
+   },
+   "gold_ranks_uncapped": {
+    "w1": {
+     "T14": 19,
+     "D01": 7,
+     "E01": 14,
+     "E03": 7,
+     "E07": 24,
+     "E09": 7
+    },
+    "w2": {
+     "T14": 21,
+     "D01": 8,
+     "E01": 14,
+     "E03": 7,
+     "E07": 24,
+     "E09": 7
+    },
+    "w3": {
+     "T14": 22,
+     "D01": 8,
+     "E01": 14,
+     "E03": 7,
+     "E07": 24,
+     "E09": 7
+    }
+   },
+   "gains": [],
+   "losses": [],
+   "decision": "مرفوض ومُعاد إلى وزن 1.0: صفر أسئلة مستهدفة تحوّلت، والنجاح الكلي 0.7561 بلا تغيير، والرتب المستهدفة بلا تحسن. السبب البنيوي: العنوان على مستوى المصدر، فكل مقاطع المصدر تحمل العنوان نفسه."
   }
  ],
  "rootcause_distribution_after": {
