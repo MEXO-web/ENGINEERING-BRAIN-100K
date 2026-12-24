@@ -1,0 +1,74 @@
+{
+  "key": "game_development",
+  "name_ar": "قسم تطوير الألعاب",
+  "name_en": "Game Development Department",
+  "mandate": "بناء أنظمة اللعب: الحركة، الفيزياء، المشاهد، والتحكم.",
+  "concrete_worker": false,
+  "manager": {
+    "title": "مدير قسم الألعاب",
+    "decides": [
+      "حلقة اللعب",
+      "نموذج الفيزياء",
+      "حدود المحرك",
+      "ما يُختبر على الجهاز"
+    ],
+    "escalates_to": "brain.central"
+  },
+  "agents": [
+    {
+      "id": "game.gameplay",
+      "role": "أنظمة اللعب",
+      "permissions": [
+        "write_project",
+        "run_isolated_tests"
+      ]
+    },
+    {
+      "id": "game.render",
+      "role": "المشهد والرندر",
+      "permissions": [
+        "write_project"
+      ]
+    }
+  ],
+  "tools_policy": {
+    "allowed": [
+      "read_file",
+      "write_project",
+      "run_isolated_tests"
+    ],
+    "forbidden": [
+      "network",
+      "publish"
+    ]
+  },
+  "quality_standard": {
+    "required_gates": [
+      "code_review",
+      "unit_tests"
+    ],
+    "measure_on_target_device": true
+  },
+  "keywords": {
+    "لعبة": 3.5,
+    "ألعاب": 3,
+    "محرك": 3,
+    "فيزياء": 3,
+    "حركة": 2,
+    "مشهد": 2,
+    "كاميرا": 2,
+    "رندر": 2.5,
+    "game": 3.5,
+    "gameplay": 3,
+    "physics": 3,
+    "scene": 2,
+    "camera": 2
+  },
+  "consult_triggers": [
+    {
+      "term": "أداء",
+      "consult": "performance",
+      "why": "اللعب يحتاج قياس إطارات حقيقي"
+    }
+  ]
+}
