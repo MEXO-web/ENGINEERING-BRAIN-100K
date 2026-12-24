@@ -1,0 +1,66 @@
+{
+  "key": "technical_documentation",
+  "name_ar": "قسم التوثيق الفني",
+  "name_en": "Technical Documentation Department",
+  "mandate": "كتابة ما يمكن التحقق منه: دليل، شرح، توثيق واجهة، وكل جملة لها مصدر.",
+  "concrete_worker": true,
+  "manager": {
+    "title": "مدير قسم التوثيق",
+    "decides": [
+      "الجمهور",
+      "ما يُكتب",
+      "ما لا يُدعم بدليل فيُحذف",
+      "لغة الوثيقة"
+    ],
+    "escalates_to": "brain.central"
+  },
+  "agents": [
+    {
+      "id": "doc.writer",
+      "role": "الكتابة",
+      "permissions": [
+        "write_docs"
+      ]
+    },
+    {
+      "id": "doc.verifier",
+      "role": "التحقق من كل جملة بمصدرها",
+      "permissions": [
+        "read_all",
+        "review"
+      ]
+    }
+  ],
+  "tools_policy": {
+    "allowed": [
+      "read_file",
+      "write_docs",
+      "kb_read"
+    ],
+    "forbidden": [
+      "write_project",
+      "publish",
+      "network"
+    ]
+  },
+  "quality_standard": {
+    "required_gates": [
+      "docs_evidence"
+    ],
+    "every_claim_needs_source": true
+  },
+  "keywords": {
+    "توثيق": 3.5,
+    "دليل": 3,
+    "شرح": 2.5,
+    "وثيقة": 3,
+    "اكتب لي": 2,
+    "readme": 3.5,
+    "documentation": 3.5,
+    "docs": 3,
+    "manual": 3,
+    "guide": 3,
+    "تقرير": 2
+  },
+  "consult_triggers": []
+}
