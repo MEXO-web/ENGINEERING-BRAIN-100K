@@ -1,0 +1,22 @@
+{
+  "max_line_length": 120,
+  "test_timeout_seconds": 60,
+  "performance": {
+    "max_milliseconds": 500,
+    "bench_path": "bench/bench.py"
+  },
+  "dangerous_patterns": [
+    "eval(",
+    "exec(",
+    "os.system(",
+    "subprocess.call(.*shell=True",
+    "pickle.loads(",
+    "__import__("
+  ],
+  "secret_patterns": [
+    "AKIA[0-9A-Z]{16}",
+    "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    "ghp_[A-Za-z0-9]{36}"
+  ],
+  "required_doc_sections": ["الهدف", "ما تم", "ما لم يتم", "المصادر"]
+}
