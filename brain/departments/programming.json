@@ -1,0 +1,88 @@
+{
+  "key": "programming",
+  "name_ar": "قسم البرمجة",
+  "name_en": "Programming Department",
+  "mandate": "كتابة وتعديل كود التشغيل: الدوال، الوحدات، المكتبات، وإصلاح عيوب التنفيذ.",
+  "concrete_worker": true,
+  "manager": {
+    "title": "مدير قسم البرمجة",
+    "decides": [
+      "تصميم الوحدة",
+      "تقسيم الدالة إلى وحدات",
+      "أسلوب التنفيذ",
+      "الحاجة لاستشارة"
+    ],
+    "escalates_to": "brain.central"
+  },
+  "agents": [
+    {
+      "id": "prog.implementer",
+      "role": "كتابة الكود",
+      "permissions": [
+        "write_project",
+        "read_project"
+      ]
+    },
+    {
+      "id": "prog.tester",
+      "role": "كتابة اختبارات الوحدة للوحدة الجديدة",
+      "permissions": [
+        "write_project",
+        "run_tests"
+      ]
+    }
+  ],
+  "tools_policy": {
+    "allowed": [
+      "read_file",
+      "write_project",
+      "run_isolated_tests"
+    ],
+    "forbidden": [
+      "network",
+      "write_protected",
+      "publish"
+    ]
+  },
+  "quality_standard": {
+    "required_gates": [
+      "code_review",
+      "unit_tests",
+      "security"
+    ],
+    "min_tests": 1,
+    "max_line_length": 120
+  },
+  "keywords": {
+    "كود": 3,
+    "برمجة": 3,
+    "دالة": 3,
+    "دوال": 3,
+    "وحدة": 2,
+    "ملف": 1.5,
+    "مكتبة": 2,
+    "اكتب": 1.5,
+    "نفذ": 1.5,
+    "صلح": 1.5,
+    "code": 3,
+    "function": 3,
+    "module": 2,
+    "implement": 3,
+    "refactor": 3,
+    "script": 2,
+    "python": 2.5,
+    "javascript": 2.5
+  },
+  "consult_triggers": [
+    {
+      "term": "أداء",
+      "consult": "performance",
+      "why": "الكود الجديد قد يغيّر زمن التنفيذ"
+    },
+    {
+      "term": "performance",
+      "consult": "performance",
+      "why": "الكود الجديد قد يغيّر زمن التنفيذ"
+    }
+  ]
+}
