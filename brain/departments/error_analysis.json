@@ -1,0 +1,87 @@
+{
+  "key": "database_engineering",
+  "name_ar": "قسم هندسة قواعد البيانات",
+  "name_en": "Database Engineering Department",
+  "mandate": "تصميم المخططات، الاستعلامات، الفهرسة، والترحيلات.",
+  "concrete_worker": true,
+  "manager": {
+    "title": "مدير قسم قواعد البيانات",
+    "decides": [
+      "المخطط",
+      "المفاتيح",
+      "الفهارس",
+      "طريقة الترحيل"
+    ],
+    "escalates_to": "brain.central"
+  },
+  "agents": [
+    {
+      "id": "db.schema",
+      "role": "تصميم المخطط",
+      "permissions": [
+        "write_project",
+        "run_isolated_tests"
+      ]
+    },
+    {
+      "id": "db.query",
+      "role": "الاستعلامات والفهرسة",
+      "permissions": [
+        "write_project"
+      ]
+    }
+  ],
+  "tools_policy": {
+    "allowed": [
+      "read_file",
+      "write_project",
+      "run_isolated_tests"
+    ],
+    "forbidden": [
+      "write_protected",
+      "publish",
+      "network"
+    ]
+  },
+  "quality_standard": {
+    "required_gates": [
+      "sql_executes",
+      "docs_evidence"
+    ],
+    "require_primary_keys": true
+  },
+  "keywords": {
+    "قاعدة بيانات": 3.5,
+    "قواعد بيانات": 3.5,
+    "جدول": 2.5,
+    "جداول": 2.5,
+    "استعلام": 3,
+    "فهرسة": 3,
+    "مخطط": 2,
+    "ترحيل": 2.5,
+    "sql": 3,
+    "database": 3.5,
+    "query": 3,
+    "index": 2.5,
+    "schema": 2.5,
+    "migration": 2.5,
+    "table": 2.5
+  },
+  "consult_triggers": [
+    {
+      "term": "أمان",
+      "consult": "cybersecurity",
+      "why": "المخطط والصلاحيات تحدد حماية البيانات"
+    },
+    {
+      "term": "security",
+      "consult": "cybersecurity",
+      "why": "المخطط والصلاحيات تحدد حماية البيانات"
+    },
+    {
+      "term": "أداء",
+      "consult": "performance",
+      "why": "الاستعلامات تحدد زمن الاستجابة"
+    }
+  ]
+}
