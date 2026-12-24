@@ -1,0 +1,76 @@
+{
+  "key": "performance_engineering",
+  "name_ar": "قسم هندسة الأداء",
+  "name_en": "Performance Engineering Department",
+  "mandate": "قياس وتحسين الزمن والذاكرة، بقياس قبل وبعد لا بانطباع.",
+  "concrete_worker": false,
+  "manager": {
+    "title": "مدير قسم الأداء",
+    "decides": [
+      "ما يُقاس",
+      "الأداة",
+      "حد القبول",
+      "هل التحسين حقيقي"
+    ],
+    "escalates_to": "brain.central"
+  },
+  "agents": [
+    {
+      "id": "perf.measure",
+      "role": "القياس والتحليل",
+      "permissions": [
+        "read_project",
+        "run_isolated_tests"
+      ]
+    },
+    {
+      "id": "perf.optimize",
+      "role": "التحسين",
+      "permissions": [
+        "write_project"
+      ]
+    }
+  ],
+  "tools_policy": {
+    "allowed": [
+      "read_file",
+      "write_project",
+      "run_isolated_tests"
+    ],
+    "forbidden": [
+      "publish",
+      "network"
+    ]
+  },
+  "quality_standard": {
+    "required_gates": [
+      "performance",
+      "unit_tests"
+    ],
+    "must_show_before_after": true
+  },
+  "keywords": {
+    "أداء": 3.5,
+    "اداء": 3.5,
+    "بطء": 3.5,
+    "بطيء": 3,
+    "سرعة": 2.5,
+    "تحسين": 2,
+    "ذاكرة": 2.5,
+    "استجابة": 2.5,
+    "performance": 3.5,
+    "latency": 3,
+    "slow": 3,
+    "optimize": 3,
+    "profiling": 3,
+    "memory": 2.5,
+    "fps": 2.5
+  },
+  "consult_triggers": [
+    {
+      "term": "قاعدة بيانات",
+      "consult": "database_engineering",
+      "why": "الاستعلام قد يكون هو العنق"
+    }
+  ]
+}
