@@ -30,10 +30,16 @@ class Retriever:
         "reason": "لا يوجد نموذج تضمين (embeddings) في هذه البيئة، فالبحث الدلالي غير منفّذ.",
     }
 
-    def __init__(self, store, expand_arabic: bool = True, relevance_floor: bool = True):
+    def __init__(self, store, expand_arabic: bool = True, relevance_floor: bool = True,
+                 arabic_mode: str = "off", abstain_below: float = 0.0,
+                 abstain_coverage: float = 0.0, abstain_generic: bool = False):
         self.store = store
         self.expand_arabic = expand_arabic
         self.relevance_floor = relevance_floor
+        self.arabic_mode = arabic_mode          # off | normalize | stem
+        self.abstain_below = abstain_below      # عتبة الامتناع على أفضل درجة
+        self.abstain_coverage = abstain_coverage  # عتبة الامتناع على نسبة تغطية كلمات السؤال
+        self.abstain_generic = abstain_generic    # الامتناع إن طابق السؤال كلمات عامة فقط
 
     # ---------- interpretations ----------
 
@@ -66,8 +72,33 @@ class Retriever:
                 hits += sum(1 for other in terms if other != term and other in near)
         return hits
 
+    def _arabic_variants(self, terms: list[str]) -> list[str]:
+        from .arabic import variants
+
+        expanded: list[str] = []
+        for term in terms:
+            expanded.extend(variants(term, self.arabic_mode))
+        seen, unique = set(), []
+        for term in expanded:
+            if term and term not in seen:
+                seen.add(term)
+                unique.append(term)
+        return unique
+
+    def document_frequency(self, term: str) -> int:
+        row = self.store.conn.execute(
+            "SELECT COUNT(*) AS n FROM chunks WHERE text LIKE ?", (f"%{term}%",)).fetchone()
+        return int(row["n"])
+
+    def _only_generic_terms(self, terms: list[str]) -> bool:
+        """كل كلمات السؤال عامة (شائعة في المخزن) أو غير موجودة أصلاً: لا دليل كافٍ."""
+        total = self.store.conn.execute("SELECT COUNT(*) AS n FROM chunks").fetchone()["n"] or 1
+        common = [t for t in terms if self.document_frequency(t) >= total * 0.2]
+        rare = [t for t in terms if self.document_frequency(t) == 0]
+        return bool(terms) and len(common) + len(rare) == len(terms)
+
     def search(self, query: str, limit: int = 5) -> dict:
-        terms = _tokens(query)
+        terms = self._arabic_variants(_tokens(query))
         original_terms = list(terms)
         expanded_terms: list[str] = []
         if self.expand_arabic:
@@ -128,11 +159,15 @@ class Retriever:
                        f"كلمات مطابقة في المقطع: {present}/{len(basis) if basis else 0}"]
             if expanded_terms:
                 reasons.append("توسيع عربي-إنجليزي: " + "، ".join(expanded_terms[:4]))
+            if self.arabic_mode != "off":
+                reasons.append(f"تطبيع عربي: {self.arabic_mode}")
             if recency:
                 reasons.append(f"مصدر أحدث تاريخاً ({chunk['published']})")
             if proximity:
                 reasons.append(f"قرب الكلمات داخل المقطع ({proximity})")
+            coverage = round(present / len(basis), 3) if basis else 0.0
             results.append({
+                "coverage": coverage,
                 "chunk_id": chunk["id"],
                 "source_id": chunk["source_id"],
                 "url": chunk["url"],
@@ -153,6 +188,23 @@ class Retriever:
             per_source[item["source_id"]] = per_source.get(item["source_id"], 0) + 1
             diversified.append(item)
         results = diversified[:limit]
+        if self.abstain_generic and self._only_generic_terms(terms):
+            self.store.log_retrieval(query, 0, "abstained_generic", [])
+            return {"query": query, "mode": "abstained", "semantic": self.SEMANTIC_STATUS,
+                    "interpretations": interpretations, "results": [], "abstained": True,
+                    "note": "امتناع: كل كلمات السؤال عامة أو غير موجودة، لا دليل كافٍ"}
+        if self.abstain_coverage and results and results[0]["coverage"] < self.abstain_coverage:
+            self.store.log_retrieval(query, 0, f"abstained_cov<{self.abstain_coverage}", [])
+            return {"query": query, "mode": "abstained", "semantic": self.SEMANTIC_STATUS,
+                    "interpretations": interpretations, "results": [], "abstained": True,
+                    "best_coverage": results[0]["coverage"],
+                    "note": "امتناع: تغطية كلمات السؤال في أفضل نتيجة تحت العتبة"}
+        if self.abstain_below and results and results[0]["score"] < self.abstain_below:
+            self.store.log_retrieval(query, 0, f"abstained<{self.abstain_below}", [])
+            return {"query": query, "mode": "abstained", "semantic": self.SEMANTIC_STATUS,
+                    "interpretations": interpretations, "results": [],
+                    "abstained": True, "best_score": results[0]["score"],
+                    "note": "امتناع: أفضل نتيجة تحت عتبة الصلة"}
 
         mode = "hybrid: نصي BM25 + حداثة + قرب" if results else "lexical"
         self.store.log_retrieval(query, len(results), mode, [i["topic"] for i in interpretations])
