@@ -1,0 +1,83 @@
+{
+  "key": "software_architecture",
+  "name_ar": "قسم معمارية البرمجيات",
+  "name_en": "Software Architecture Department",
+  "mandate": "تصميم هيكل النظام: الحدود بين الوحدات، الاعتماديات، الطبقات، والقرارات المعمارية.",
+  "concrete_worker": false,
+  "manager": {
+    "title": "مدير قسم المعمارية",
+    "decides": [
+      "حدود الوحدات",
+      "اتجاه الاعتماديات",
+      "نمط التقسيم",
+      "ما يُرفض معمارياً"
+    ],
+    "escalates_to": "brain.central"
+  },
+  "agents": [
+    {
+      "id": "arch.designer",
+      "role": "تصميم الهيكل والقرارات",
+      "permissions": [
+        "read_project",
+        "write_docs"
+      ]
+    },
+    {
+      "id": "arch.reviewer",
+      "role": "مراجعة الالتزام بالحدود",
+      "permissions": [
+        "read_project",
+        "review"
+      ]
+    }
+  ],
+  "tools_policy": {
+    "allowed": [
+      "read_file",
+      "write_docs"
+    ],
+    "forbidden": [
+      "write_project",
+      "network",
+      "publish"
+    ]
+  },
+  "quality_standard": {
+    "required_gates": [
+      "docs_evidence",
+      "code_review"
+    ],
+    "must_state_tradeoffs": true
+  },
+  "keywords": {
+    "معمارية": 3.5,
+    "هيكل": 2.5,
+    "تصميم النظام": 3.5,
+    "طبقات": 2.5,
+    "اعتمادية": 2.5,
+    "وحدات مستقلة": 3,
+    "وحدات": 2,
+    "اعتمادي": 2.5,
+    "حدود الوحدات": 3,
+    "منظومة": 2,
+    "architecture": 3.5,
+    "layers": 2.5,
+    "dependencies": 2.5,
+    "design system": 3,
+    "monolith": 2.5,
+    "microservice": 2.5
+  },
+  "consult_triggers": [
+    {
+      "term": "أمان",
+      "consult": "cybersecurity",
+      "why": "الحدود بين الوحدات تحدد سطح الهجوم"
+    },
+    {
+      "term": "security",
+      "consult": "cybersecurity",
+      "why": "الحدود بين الوحدات تحدد سطح الهجوم"
+    }
+  ]
+}
