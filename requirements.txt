@@ -1,0 +1,2 @@
+# ENGINEERING BRAIN 100K - stage one
+# No third-party dependencies. Python 3.10+ standard library only.
