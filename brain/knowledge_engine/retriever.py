@@ -5,7 +5,12 @@ import math
 import re
 from datetime import datetime
 
-TOKENS = re.compile(r"[\w\u0600-\u06FF]+")
+# علامات الترقيم العربية (؟ ، ؛ ٪ ٫ ٬) كانت داخل النطاق \u0600-\u06FF فتلتصق
+# بآخر كلمة: "SELECT؟" تصبح كلمة واحدة لا تطابق شيئاً. النطاق الآن: محارف الكلمة
+# فقط + علامات التشكيل العربية (التي لا يحسبها \w)، والترقيم خارجها.
+MARKS = "\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED"
+TOKENS = re.compile(rf"(?:[^\W_]|[{MARKS}])+")
+EDGE_MARKS = re.compile(rf"^[{MARKS}]+|[{MARKS}]+$")
 
 # خريطة موضوعات صغيرة لكشف الأسئلة ذات القراءتين
 TOPICS = {
@@ -17,9 +22,14 @@ TOPICS = {
 
 
 def _tokens(text: str) -> list[str]:
-    # الأرقام المجردة ليست مصطلحاً: مطابقتها تُنتج نتائج كاذبة
-    return [t.lower() for t in TOKENS.findall(text or "")
-            if len(t) > 1 and not t.isdigit()]
+    """كلمات الاستعلام بعد فصل الترقيم. التشكيل يبقى داخل الكلمة ويُنزع من طرفيها."""
+    out: list[str] = []
+    for raw in TOKENS.findall(text or ""):
+        token = EDGE_MARKS.sub("", raw).lower()
+        # الأرقام المجردة ليست مصطلحاً: مطابقتها تُنتج نتائج كاذبة
+        if len(token) > 1 and not token.isdigit():
+            out.append(token)
+    return out
 
 
 class Retriever:

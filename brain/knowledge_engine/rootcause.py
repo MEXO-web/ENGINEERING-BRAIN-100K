@@ -57,7 +57,18 @@ def diagnose(engine, item: dict, top_urls: list[str], top_ids: list[str]) -> dic
         return {"root_cause": "chunk_missing_in_index", "evidence": evidence}
 
     # 5) هل التقسيم أضاع السياق؟
-    terms = [t for t in _tokens(item["question"]) if len(t) > 2]
+    # المصطلحات هنا يجب أن تكون نفس مصطلحات الاسترجاع: تطبيع عربي + توسيع عربي-إنجليزي.
+    # بدون التوسيع، كل سؤال عربي يُصنَّف "فقدان سياق" زوراً لأن كلماته العربية
+    # لا يمكن أن تظهر في نص إنجليزي.
+    from .bilingual import expand
+
+    retriever = getattr(engine, "retriever", None)
+    terms = (retriever._arabic_variants(_tokens(item["question"]))
+             if retriever is not None else _tokens(item["question"]))
+    for extra in expand(item["question"]):
+        if extra not in terms:
+            terms.append(extra)
+    terms = [t for t in terms if len(t) > 2]
     containing = [r for r in gold if any(t in r["text"].lower() for t in terms)]
     evidence["gold_chunks_with_question_terms"] = len(containing)
     evidence["question_terms"] = len(terms)

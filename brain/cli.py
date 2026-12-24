@@ -142,6 +142,10 @@ def cmd_knowledge(args) -> int:
         from .knowledge_engine.evaluator import evaluate
 
         items = load_set()
+        if getattr(args, "half", "all") in ("dev", "test"):
+            from .knowledge_engine.split import half
+
+            items = half(items, args.half)
         report = evaluate(engine, items, run_name=args.run)
         if args.json:
             _print({k: v for k, v in report.items() if k != "per_item"})
@@ -355,6 +359,8 @@ def build_parser() -> argparse.ArgumentParser:
     kb_eval.add_argument("--run", default="manual")
     kb_eval.add_argument("--json", action="store_true")
     kb_eval.add_argument("--project", default="general")
+    kb_eval.add_argument("--half", choices=["all", "dev", "test"], default="all",
+                        help="نصف التقييم: التطوير أو الاختبار (الافتراضي الكل)")
 
     p_kb.set_defaults(func=cmd_knowledge)
 

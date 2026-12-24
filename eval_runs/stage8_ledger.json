@@ -1,0 +1,65 @@
+{
+ "stage": 8,
+ "baseline": {
+  "answerable_success": 0.7317,
+  "answerable_count": 41,
+  "precision_at_3": 0.4715,
+  "recall_at_5": 0.2756,
+  "mrr": 0.6504,
+  "ndcg_at_5": 0.4622,
+  "en_success": 0.7647,
+  "en_count": 34,
+  "ar_success": 0.5714,
+  "ar_count": 7,
+  "correct_refusals": 2,
+  "unanswerable_count": 7,
+  "traps_correct": 5,
+  "traps_count": 6
+ },
+ "variants": [
+  {
+   "id": "V0",
+   "title": "فصل الترقيم العربي/الإنجليزي عن الكلمات في تقطيع الاستعلام + تصحيح تشخيص السبب الجذري",
+   "settings": {
+    "tokenizer": "TOKENS = (?:[^\\W_]|[marks])+ ونزع علامات التشكيل من الطرفين",
+    "rootcause_step5": "يستخدم مصطلحات الاسترجاع نفسها (تطبيع + توسيع عربي-إنجليزي)"
+   },
+   "run_file": "eval_runs/stage8_V0.json",
+   "result": {
+    "answerable_success": 0.7561,
+    "answerable_count": 41,
+    "precision_at_3": 0.4959,
+    "recall_at_5": 0.2779,
+    "mrr": 0.6748,
+    "ndcg_at_5": 0.4788,
+    "en_success": 0.7647,
+    "en_count": 34,
+    "ar_success": 0.7143,
+    "ar_count": 7,
+    "correct_refusals": 2,
+    "unanswerable_count": 7,
+    "traps_correct": 5,
+    "traps_count": 6
+   },
+   "delta_answerable": 0.0244,
+   "gains": [
+    "A09"
+   ],
+   "losses": [],
+   "target_questions": {
+    "A05": "ما زال فاشلاً: تصنيفه تغيّر من فقدان سياق إلى ترتيب",
+    "A09": "نجح، المرتبة 1 (MRR 1.0)",
+    "E15": "ما زال فاشلاً: تصنيفه تغيّر من فقدان سياق إلى ترتيب"
+   },
+   "decision": "مقبول: إصلاح عيب مُثبت بلا أي خسارة. الزيادة سؤال واحد (+0.024)، أقل من حد +2 الموضوع للتحسينات، لكنه إصلاح صحّة لا ضبط أوزان.",
+   "regressions": []
+  }
+ ],
+ "rootcause_distribution_after": {
+  "success": 31,
+  "ranking_failure": 8,
+  "ambiguous_or_imprecise": 2,
+  "chunking_lost_context": 0,
+  "note": "ثلاث حالات التقسيم صارت صفراً بدليل: مقاطعها الذهبية تحتوي مصطلحات السؤال بعد التوسيع"
+ }
+}

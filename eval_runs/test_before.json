@@ -1,14 +1,14 @@
 {
  "run": "test_before",
- "ts": "2026-12-24T22:48:07+00:00",
+ "ts": "2026-12-24T22:56:33+00:00",
  "items": 104,
  "answerable": {
   "count": 80,
-  "precision_at_3": 0.4792,
-  "recall_at_5": 0.2959,
-  "mrr": 0.6698,
-  "ndcg_at_5": 0.4827,
-  "success_rate": 0.7875
+  "precision_at_3": 0.4917,
+  "recall_at_5": 0.2971,
+  "mrr": 0.6823,
+  "ndcg_at_5": 0.4911,
+  "success_rate": 0.8
  },
  "answerable_en": {
   "count": 67,
@@ -20,11 +20,11 @@
  },
  "answerable_ar": {
   "count": 13,
-  "precision_at_3": 0.359,
-  "recall_at_5": 0.1797,
-  "mrr": 0.5385,
-  "ndcg_at_5": 0.3468,
-  "success_rate": 0.6154
+  "precision_at_3": 0.4359,
+  "recall_at_5": 0.1871,
+  "mrr": 0.6154,
+  "ndcg_at_5": 0.399,
+  "success_rate": 0.6923
  },
  "unanswerable": {
   "count": 12,
@@ -37,13 +37,13 @@
   "accuracy": 0.9167
  },
  "source_share": {
-  "https://www.rfc-editor.org/rfc/rfc9110.html": 0.325,
-  "https://docs.python.org/3/library/unittest.html": 0.224,
-  "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices": 0.194,
-  "https://www.sqlite.org/lang_select.html": 0.172,
-  "https://www.postgresql.org/docs/current/indexes-intro.html": 0.086
+  "https://www.rfc-editor.org/rfc/rfc9110.html": 0.329,
+  "https://docs.python.org/3/library/unittest.html": 0.222,
+  "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices": 0.192,
+  "https://www.sqlite.org/lang_select.html": 0.171,
+  "https://www.postgresql.org/docs/current/indexes-intro.html": 0.085
  },
- "max_source_share": 0.325,
+ "max_source_share": 0.329,
  "failures": [
   {
    "id": "T14",
@@ -249,24 +249,6 @@
    ],
    "gold_url": "https://www.sqlite.org/lang_select.html",
    "gold_chunks": 23,
-   "hits_at_3": 0,
-   "hits_at_5": 0,
-   "precision_at_3": 0.0,
-   "recall_at_5": 0.0,
-   "mrr": 0.0,
-   "ndcg_at_5": 0.0,
-   "success": false,
-   "failure_reason": "المقطع الذهبي لم يظهر في أول خمس نتائج"
-  },
-  {
-   "id": "A09",
-   "type": "answerable",
-   "lang": "ar",
-   "specialty": "networking",
-   "question": "إيه وظيفة ETag؟",
-   "returned": [],
-   "gold_url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-   "gold_chunks": 31,
    "hits_at_3": 0,
    "hits_at_5": 0,
    "precision_at_3": 0.0,
@@ -1931,7 +1913,7 @@
    "precision_at_3": 0.6666666666666666,
    "recall_at_5": 0.125,
    "mrr": 1.0,
-   "ndcg_at_5": 0.5531464700081437,
+   "ndcg_at_5": 0.5087403079104241,
    "success": true
   },
   {
@@ -2053,17 +2035,20 @@
    "lang": "ar",
    "specialty": "networking",
    "question": "إيه وظيفة ETag؟",
-   "returned": [],
+   "returned": [
+    "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "https://www.rfc-editor.org/rfc/rfc9110.html"
+   ],
    "gold_url": "https://www.rfc-editor.org/rfc/rfc9110.html",
    "gold_chunks": 31,
-   "hits_at_3": 0,
-   "hits_at_5": 0,
-   "precision_at_3": 0.0,
-   "recall_at_5": 0.0,
-   "mrr": 0.0,
-   "ndcg_at_5": 0.0,
-   "success": false,
-   "failure_reason": "المقطع الذهبي لم يظهر في أول خمس نتائج"
+   "hits_at_3": 3,
+   "hits_at_5": 3,
+   "precision_at_3": 1.0,
+   "recall_at_5": 0.0967741935483871,
+   "mrr": 1.0,
+   "ndcg_at_5": 0.7227265726449519,
+   "success": true
   },
   {
    "id": "A10",
