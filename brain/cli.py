@@ -130,6 +130,35 @@ def cmd_knowledge(args) -> int:
         _print(engine.sources())
     elif args.kb_command == "log":
         _print(engine.request_log())
+    elif args.kb_command == "corpus":
+        from .knowledge_engine.corpus import check_and_record
+
+        rows = check_and_record(engine)
+        for row in rows:
+            print(f"{row['specialty']:<12} indexed={row['indexed']} chunks={row.get('chunks', 0):<4} {row['url']}")
+        print(f"المصادر المفهرسة: {sum(1 for r in rows if r['indexed'])} من {len(rows)}")
+    elif args.kb_command == "eval":
+        from .knowledge_engine.eval_set import load_set
+        from .knowledge_engine.evaluator import evaluate
+
+        items = load_set()
+        report = evaluate(engine, items, run_name=args.run)
+        if args.json:
+            _print({k: v for k, v in report.items() if k != "per_item"})
+        else:
+            for key in ("answerable", "answerable_en", "answerable_ar"):
+                block = report[key]
+                print(f"{key:<15} عدد={block['count']:<4} P@3={block['precision_at_3']:.3f} "
+                      f"R@5={block['recall_at_5']:.3f} MRR={block['mrr']:.3f} nDCG@5={block['ndcg_at_5']:.3f}")
+            u = report["unanswerable"]
+            print(f"أسئلة بلا جواب: {u['correct_refusals']}/{u['count']} رفض صحيح، "
+                  f"نسبة الإيجاب الكاذب {u['false_positive_rate']:.3f}")
+            t = report["traps"]
+            print(f"أسئلة الفخ: {t['correct_source']}/{t['count']} مصدر صحيح ({t['accuracy']:.3f})")
+            print(f"أقصى نصيب لمصدر واحد: {report['max_source_share']:.3f}")
+            print(f"عدد الأسئلة الفاشلة: {len(report['failures'])}")
+            for failure in report["failures"][:8]:
+                print(f"  [{failure['id']}] {failure['question'][:70]} -> {failure['failure_reason']}")
     return 0
 
 
@@ -318,6 +347,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     kb_log = kb_sub.add_parser("log")
     kb_log.add_argument("--project", default="general")
+
+    kb_corpus = kb_sub.add_parser("corpus")
+    kb_corpus.add_argument("--project", default="general")
+
+    kb_eval = kb_sub.add_parser("eval")
+    kb_eval.add_argument("--run", default="manual")
+    kb_eval.add_argument("--json", action="store_true")
+    kb_eval.add_argument("--project", default="general")
 
     p_kb.set_defaults(func=cmd_knowledge)
 

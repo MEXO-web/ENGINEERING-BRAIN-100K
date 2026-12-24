@@ -1,4 +1,4 @@
-# ENGINEERING BRAIN 100K — code README (stages one to four)
+# ENGINEERING BRAIN 100K — code README (stages one to five)
 
 This repository holds a working local implementation of the specification in `README.md`.
 Stage one: project skeleton, central brain, specialised routing, operation log.
@@ -42,6 +42,8 @@ python3 -m brain knowledge collect https://developer.mozilla.org/en-US/docs/Web/
 python3 -m brain knowledge search "WebGL errors"
 python3 -m brain knowledge verify "<claim>" --url <url> --quote "<quote>"
 python3 -m brain knowledge log
+python3 -m brain knowledge corpus          # collect the licence-checked corpus
+python3 -m brain knowledge eval --run name # measure and store a run in eval_runs/
 python3 -m unittest discover -s tests -t . -v
 ```
 

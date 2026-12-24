@@ -17,7 +17,9 @@ TOPICS = {
 
 
 def _tokens(text: str) -> list[str]:
-    return [t.lower() for t in TOKENS.findall(text or "") if len(t) > 1]
+    # الأرقام المجردة ليست مصطلحاً: مطابقتها تُنتج نتائج كاذبة
+    return [t.lower() for t in TOKENS.findall(text or "")
+            if len(t) > 1 and not t.isdigit()]
 
 
 class Retriever:
@@ -28,8 +30,10 @@ class Retriever:
         "reason": "لا يوجد نموذج تضمين (embeddings) في هذه البيئة، فالبحث الدلالي غير منفّذ.",
     }
 
-    def __init__(self, store):
+    def __init__(self, store, expand_arabic: bool = True, relevance_floor: bool = True):
         self.store = store
+        self.expand_arabic = expand_arabic
+        self.relevance_floor = relevance_floor
 
     # ---------- interpretations ----------
 
@@ -64,6 +68,15 @@ class Retriever:
 
     def search(self, query: str, limit: int = 5) -> dict:
         terms = _tokens(query)
+        original_terms = list(terms)
+        expanded_terms: list[str] = []
+        if self.expand_arabic:
+            from .bilingual import expand
+
+            expanded_terms = expand(query)
+            for term in expanded_terms:
+                if term not in terms:
+                    terms.append(term)
         if not terms:
             self.store.log_retrieval(query, 0, "lexical", [])
             return {"query": query, "mode": "lexical", "semantic": self.SEMANTIC_STATUS,
@@ -89,16 +102,32 @@ class Retriever:
             ).fetchone()
             if chunk is None:
                 continue
-            present = sum(1 for term in terms if term in row["text"].lower())
-            needed = max(1, math.ceil(len(terms) * 0.5))
+            text_lower = row["text"].lower()
+            original = [t for t in original_terms if t in text_lower]
+            expanded = [t for t in expanded_terms if t in text_lower]
+            # في الاستعلام العربي تُقاس التغطية على المصطلحات الإنجليزية الموسّعة،
+            # لأن النص المخزن إنجليزي؛ وإلا يُقاس على كلمات الطلب نفسها.
+            basis = expanded if (expanded and len(expanded) >= len(original)) else original
+            present = len(basis)
+            needed = max(1, math.ceil(len(basis) * 0.6)) if basis else 1
             if present < needed:
-                continue  # OR matching alone is not relevance: require half the words to be present
+                continue
+            if self.relevance_floor:
+                proximity_now = self._proximity(row["text"], basis)
+                if len(basis) == 1 and text_lower.count(basis[0]) < 2:
+                    continue  # مصطلح واحد يظهر مرة واحدة لا يكفي لعدّه نتيجة
+                full = present == len(basis) and len(basis) > 0
+                supported = present >= 2 and proximity_now >= 1
+                if not (full or supported):
+                    continue
             lexical = -float(row["score"]) if row["score"] is not None else 0.0
             recency = self._recency_bonus(chunk["published"])
             proximity = self._proximity(row["text"], terms)
             total = lexical + recency * 0.5 + proximity * 0.2
             reasons = [f"مطابقة نصية BM25 ({lexical:.3f})",
-                       f"كلمات الطلب الموجودة في المقطع: {present}/{len(terms)}"]
+                       f"كلمات مطابقة في المقطع: {present}/{len(basis) if basis else 0}"]
+            if expanded_terms:
+                reasons.append("توسيع عربي-إنجليزي: " + "، ".join(expanded_terms[:4]))
             if recency:
                 reasons.append(f"مصدر أحدث تاريخاً ({chunk['published']})")
             if proximity:
@@ -133,5 +162,6 @@ class Retriever:
             "semantic": self.SEMANTIC_STATUS,
             "interpretations": interpretations,
             "results": results,
+            "expanded_terms": expanded_terms,
             "note": "" if results else "لا توجد نتيجة مطابقة في المعرفة المخزنة",
         }
