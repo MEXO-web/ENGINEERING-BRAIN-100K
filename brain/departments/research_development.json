@@ -1,0 +1,66 @@
+{
+  "key": "research_development",
+  "name_ar": "قسم البحث والتطوير",
+  "name_en": "Research & Development Department",
+  "mandate": "استكشاف تقنية أو حل غير مثبت، جمع الأدلة، وتجربة أولية موثقة بنتيجتها.",
+  "concrete_worker": false,
+  "manager": {
+    "title": "مدير قسم البحث والتطوير",
+    "decides": [
+      "ما يستحق التجربة",
+      "مصادر الأدلة",
+      "حدود التجربة",
+      "متى نتوقف"
+    ],
+    "escalates_to": "brain.central"
+  },
+  "agents": [
+    {
+      "id": "rnd.scout",
+      "role": "جمع المصادر والأدلة",
+      "permissions": [
+        "read_all",
+        "kb_read"
+      ]
+    },
+    {
+      "id": "rnd.experimenter",
+      "role": "تجربة أولية وتسجيل النتيجة",
+      "permissions": [
+        "write_project",
+        "run_isolated_tests"
+      ]
+    }
+  ],
+  "tools_policy": {
+    "allowed": [
+      "read_file",
+      "write_project",
+      "run_isolated_tests",
+      "kb_read"
+    ],
+    "forbidden": [
+      "publish",
+      "network"
+    ]
+  },
+  "quality_standard": {
+    "required_gates": [
+      "docs_evidence"
+    ],
+    "must_record_experiment_result": true
+  },
+  "keywords": {
+    "بحث": 3,
+    "استكشاف": 3,
+    "تجربة": 2.5,
+    "تقنية جديدة": 3,
+    "مقارنة": 2,
+    "research": 3,
+    "prototype": 3,
+    "feasibility": 3,
+    "compare": 2,
+    "benchmark study": 2.5
+  },
+  "consult_triggers": []
+}
