@@ -1,0 +1,72 @@
+{
+  "key": "cybersecurity",
+  "name_ar": "قسم الأمن السيبراني",
+  "name_en": "Cybersecurity Department",
+  "mandate": "حماية النظام: الثغرات، المصادقة، التشفير، وسطح الهجوم.",
+  "concrete_worker": false,
+  "manager": {
+    "title": "مدير قسم الأمن",
+    "decides": [
+      "ما يُعد ثغرة",
+      "ما يُحجب",
+      "ما يُسجل",
+      "ما يحتاج تدقيقاً خارجياً"
+    ],
+    "escalates_to": "brain.central"
+  },
+  "agents": [
+    {
+      "id": "sec.auditor",
+      "role": "تدقيق الكود والصلاحيات",
+      "permissions": [
+        "read_all",
+        "review",
+        "block"
+      ]
+    },
+    {
+      "id": "sec.advisor",
+      "role": "استشارات أمنية للأقسام",
+      "permissions": [
+        "read_all",
+        "write_docs"
+      ]
+    }
+  ],
+  "tools_policy": {
+    "allowed": [
+      "read_file",
+      "review",
+      "block",
+      "write_docs"
+    ],
+    "forbidden": [
+      "network",
+      "publish",
+      "write_protected"
+    ]
+  },
+  "quality_standard": {
+    "required_gates": [
+      "security"
+    ],
+    "block_on_finding": true
+  },
+  "keywords": {
+    "أمان": 3.5,
+    "امان": 3.5,
+    "ثغرة": 3.5,
+    "تشفير": 3,
+    "اختراق": 3,
+    "مصادقة": 3,
+    "صلاحيات": 2.5,
+    "security": 3.5,
+    "vulnerability": 3.5,
+    "encryption": 3,
+    "authentication": 3,
+    "injection": 3,
+    "xss": 3,
+    "exploit": 3
+  },
+  "consult_triggers": []
+}
